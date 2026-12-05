@@ -14,32 +14,39 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from build import build
 from install import install
 from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, STATUS, PALETTES, STYLE, directories, recolor
-from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_notifications, validate_power_profiles
+from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_status, validate_power_profiles
 
 
 class SvgTests(unittest.TestCase):
     def fixture(self, name, exemption=None):
         return validate_svg(ROOT / 'tests/fixtures' / name, exemption, 24)
 
-    def test_notification_contract(self):
+    def test_monochrome_status_contract(self):
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp) / 'icons'
             shutil.copytree(SOURCE, tree, symlinks=True)
-            self.assertEqual(validate_notifications(tree), [])
-            master = tree / 'status/24/dialog-information.svg'
-            original = master.read_text()
-            master.unlink()
-            self.assertTrue(validate_notifications(tree))
-            master.write_text(original.replace('currentColor', '#112233'))
-            self.assertTrue(validate_notifications(tree))
-            master.write_text(original.replace('ColorScheme-Text"', 'ColorScheme-Accent"'))
-            self.assertTrue(validate_notifications(tree))
-            master.write_text(original)
-            alias = tree / 'status/24/dialog-information-symbolic.svg'
-            for target in ('missing.svg', 'dialog-error.svg'):
-                alias.unlink()
-                alias.symlink_to(target)
-                self.assertTrue(validate_notifications(tree))
+            self.assertEqual(validate_status(tree), [])
+            for name, other in (('dialog-information', 'dialog-error'),
+                                ('audio-volume-low', 'audio-volume-medium')):
+                with self.subTest(name=name):
+                    master = tree / 'status/24' / f'{name}.svg'
+                    original = master.read_text()
+                    master.unlink()
+                    self.assertIn(f'{master}: missing real Status master', validate_status(tree))
+                    master.write_text(original.replace('currentColor', '#112233'))
+                    self.assertTrue(any(error.startswith(f'{master}: unclassified effective ')
+                                        for error in validate_status(tree)))
+                    master.write_text(original.replace('ColorScheme-Text"', 'ColorScheme-Accent"'))
+                    self.assertIn(f'{master}: Status artwork must be monochrome Text', validate_status(tree))
+                    master.write_text(original)
+                    alias = master.with_name(f'{name}-symbolic.svg')
+                    for target in ('missing.svg', f'{other}.svg'):
+                        alias.unlink()
+                        alias.symlink_to(target)
+                        self.assertIn(f'{alias}: missing or changed Status alias', validate_status(tree))
+                    alias.unlink()
+                    alias.symlink_to(master.name)
+                    self.assertEqual(validate_status(tree), [])
 
     def test_accent_fill_and_stroke_contract(self):
         original = (ROOT / 'tests/fixtures/accent.svg').read_text()

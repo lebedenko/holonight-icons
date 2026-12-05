@@ -522,8 +522,8 @@ void outlineReview(const QString& root) {
   for (const auto value : devices["proof_names"].toArray()) {
     paths << "devices/24/" + value.toString() + ".svg";
   }
-  const auto notifications = QJsonDocument::fromJson(read(root + "/../metadata/status.json")).object();
-  for (const auto value : notifications["proof_names"].toArray()) {
+  const auto status = QJsonDocument::fromJson(read(root + "/../metadata/status.json")).object();
+  for (const auto value : status["proof_names"].toArray()) {
     paths << "status/24/" + value.toString() + ".svg";
   }
   paths << "places/24/folder-build.svg";

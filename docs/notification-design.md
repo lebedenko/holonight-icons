@@ -11,7 +11,7 @@ area. Its existing 16–32 scalable ranges remain intact, including scale-2 entr
 larger requests scale the nearest local master.
 These monochrome names are exceptions to colorful large Places and Devices artwork.
 
-`metadata/status.json` declares only this subset, leaving tray artwork independent.
+`metadata/status.json` declares these glyphs alongside the other tested Status families.
 Source and generated validation require real square semantic Text masters and exact
 same-directory aliases. Qt compares all ten names against local masters at every
 advertised size, both scales and variants, directly and through inheritance. GTK 3/4

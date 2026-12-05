@@ -176,3 +176,6 @@ Generic notification fallbacks include `dialog-information`, `dialog-error`,
 name. All remain monochrome
 and accept consumer foreground/accent colors. See the
 [notification artwork specification](docs/notification-design.md) for size behavior.
+
+Both variants ship monochrome low, medium, high and muted volume icons with
+`-symbolic` aliases. See the [volume artwork specification](docs/audio-volume-design.md).

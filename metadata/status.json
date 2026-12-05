@@ -7,14 +7,22 @@
     "dialog-error",
     "dialog-warning",
     "dialog-question",
-    "dialog-positive"
+    "dialog-positive",
+    "audio-volume-low",
+    "audio-volume-medium",
+    "audio-volume-high",
+    "audio-volume-muted"
   ],
   "lookup_aliases": {
     "status/24/dialog-information-symbolic.svg": "dialog-information.svg",
     "status/24/dialog-error-symbolic.svg": "dialog-error.svg",
     "status/24/dialog-warning-symbolic.svg": "dialog-warning.svg",
     "status/24/dialog-question-symbolic.svg": "dialog-question.svg",
-    "status/24/dialog-positive-symbolic.svg": "dialog-positive.svg"
+    "status/24/dialog-positive-symbolic.svg": "dialog-positive.svg",
+    "status/24/audio-volume-low-symbolic.svg": "audio-volume-low.svg",
+    "status/24/audio-volume-medium-symbolic.svg": "audio-volume-medium.svg",
+    "status/24/audio-volume-high-symbolic.svg": "audio-volume-high.svg",
+    "status/24/audio-volume-muted-symbolic.svg": "audio-volume-muted.svg"
   },
   "power_profiles": [
     "power-profile-balanced",

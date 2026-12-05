@@ -239,30 +239,29 @@ def validate_actions(tree):
     return errors
 
 
-def validate_notifications(tree):
-    """Validate only the declared Status notification subset."""
+def validate_status(tree):
+    """Validate the declared monochrome Status masters and aliases."""
     errors = []
-    masters = [(f'status/24/{name}.svg', 24) for name in STATUS['proof_names']]
-    aliases = STATUS['lookup_aliases']
-    for rel, size in masters:
-        path = tree / rel
-        if not path.is_file() or path.is_symlink():
-            errors.append(f'{path}: missing real notification master')
-            continue
-        problems = validate_svg(path, native=size)
-        errors.extend(f'{path}: {error}' for error in problems)
-        if not problems:
-            svg = ET.fromstring(path.read_text())
-            if svg.get('viewBox') != f'0 0 {size} {size}':
-                errors.append(f'{path}: notification canvas must be square at origin')
-            if any(local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} or
-                   (e.get('class') is not None and e.get('class') != 'ColorScheme-Text')
-                   for e in svg.iter()):
-                errors.append(f'{path}: notification artwork must be monochrome Text')
-    for rel, target in aliases.items():
+    for size in STATUS['authored_sizes']:
+        for name in STATUS['proof_names']:
+            path = tree / f'status/{size}/{name}.svg'
+            if not path.is_file() or path.is_symlink():
+                errors.append(f'{path}: missing real Status master')
+                continue
+            problems = validate_svg(path, native=size)
+            errors.extend(f'{path}: {error}' for error in problems)
+            if not problems:
+                svg = ET.fromstring(path.read_text())
+                if svg.get('viewBox') != f'0 0 {size} {size}':
+                    errors.append(f'{path}: Status canvas must be square at origin')
+                if any(local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} or
+                       (e.get('class') is not None and e.get('class') != 'ColorScheme-Text')
+                       for e in svg.iter()):
+                    errors.append(f'{path}: Status artwork must be monochrome Text')
+    for rel, target in STATUS['lookup_aliases'].items():
         path = tree / rel
         if not path.is_symlink() or str(path.readlink()) != target or not path.is_file():
-            errors.append(f'{path}: missing or changed notification alias')
+            errors.append(f'{path}: missing or changed Status alias')
     return errors
 
 
@@ -366,7 +365,7 @@ def validate_source(tree=SOURCE):
                 errors.append(f'{rel}: {exc}')
             continue
         errors.extend(f'{rel}: {e}' for e in validate_svg(path,exemptions.get(str(rel)),native))
-    errors.extend(validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_notifications(tree))
+    errors.extend(validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_status(tree))
     errors.extend(validate_power_profiles(tree))
     inventory = json.loads((ROOT / 'metadata/migration.json').read_text())['icons']
     errors.extend(validate_apps(tree))
@@ -413,7 +412,7 @@ def validate_source(tree=SOURCE):
 
 
 def validate_theme(tree, name):
-    errors = alias_errors(tree) + validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_notifications(tree) + validate_apps(tree)
+    errors = alias_errors(tree) + validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_status(tree) + validate_apps(tree)
     errors.extend(validate_power_profiles(tree))
     try:
         config = configparser.ConfigParser(interpolation=None, strict=True)

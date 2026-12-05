@@ -170,11 +170,12 @@ with a rationale; keep `metadata/migration.json` unchanged as historical evidenc
 Regenerate through the existing generator and run `task verify`, including lookup
 and visual review on both backgrounds.
 
-## Generic notification outlines
+## Monochrome Status outlines
 
 The [notification specification](notification-design.md) defines five original
-monochrome Text glyphs and explicit symbolic aliases. Status metadata validates
-the declared dialog and migrated power-profile names. These glyphs stay monochrome at every requested
-size. Consumers supply
+monochrome Text glyphs and explicit symbolic aliases. The
+[volume specification](audio-volume-design.md) defines four speaker states.
+Status metadata validates the declared dialog, volume and migrated power-profile
+names. These glyphs stay monochrome at every requested size. Consumers supply
 notification accents. Keep all aliases local and verify direct/inherited Qt lookup
 and GTK 3/4 symbolic recoloring at every advertised size and both scales.
