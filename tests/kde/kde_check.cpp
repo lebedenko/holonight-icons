@@ -136,9 +136,48 @@ static void placesChecks(const QString& build, const QString& theme, KIconLoader
             .arg(renders)
             .toUtf8());
 }
+static void audioLookupChecks(const QString& build, const QString& variant) {
+  KIconTheme::forceThemeForTests(variant);
+  KIconLoader loader;
+  check(loader.theme() && loader.theme()->internalName() == variant, "KDE did not load " + variant);
+  const auto theme = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/icons/" + variant;
+  for (const QString context : {"devices", "status"}) {
+    const auto spec = QJsonDocument::fromJson(read(build + "/../metadata/" + context + ".json")).object();
+    QStringList names;
+    for (const auto value : spec["proof_names"].toArray()) {
+      names.append(value.toString());
+    }
+    const auto aliases = spec["lookup_aliases"].toObject();
+    for (auto alias = aliases.begin(); alias != aliases.end(); ++alias) {
+      names.append(QFileInfo(alias.key()).completeBaseName());
+    }
+    names.removeDuplicates();
+    for (const auto& name : names) {
+      for (int size : {24, 32}) {
+        const int master = context == "status" || name.endsWith("-symbolic") ? 24 : size;
+        const QFileInfo expected(theme + '/' + context + '/' + QString::number(master) + '/' + name + ".svg");
+        for (int scale : {1, 2}) {
+          QString resolved;
+          const auto icon = loader.loadScaledIcon(name, KIconLoader::Desktop, qreal(scale), QSize(size, size),
+                                                  KIconLoader::DefaultState, {}, &resolved, true);
+          const QFileInfo actual(resolved);
+          check(!icon.isNull() && expected.exists() && actual.fileName() == expected.fileName() &&
+                    actual.canonicalFilePath() == expected.canonicalFilePath(),
+                QString("KDE %1 %2 %3 @%4 resolved %5").arg(variant, name).arg(size).arg(scale).arg(resolved));
+        }
+      }
+    }
+  }
+  QTextStream(stdout) << "KDE " << variant << " Devices and Status ordinary and symbolic lookups passed.\n";
+}
+
 int main(int argc, char** argv) {
   QGuiApplication app(argc, argv);
   try {
+    if (argc == 4 && QByteArray(argv[1]) == "--audio-lookup") {
+      audioLookupChecks(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]));
+      return 0;
+    }
     check(argc == 4, "Usage: kde-check SVG OUTPUT_DIRECTORY BUILD_DIRECTORY");
     const auto svg = read(QString::fromLocal8Bit(argv[1]));
     const QString output = QString::fromLocal8Bit(argv[2]);

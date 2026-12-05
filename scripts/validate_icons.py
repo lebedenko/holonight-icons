@@ -180,13 +180,28 @@ def validate_devices(tree):
     for size in DEVICES['authored_sizes']:
         p = devices / str(size)
         if not p.is_dir() or p.is_symlink(): errors.append(f'{p}: authored size must be a real directory')
+        for name in DEVICES['proof_names']:
+            master = p / f'{name}.svg'
+            if not master.is_file() or master.is_symlink():
+                errors.append(f'{master}: missing real Devices master')
+                continue
+            if size == 24:
+                problems = validate_svg(master, native=size)
+                errors.extend(f'{master}: {error}' for error in problems)
+                if not problems:
+                    svg = ET.fromstring(master.read_text())
+                    if any(local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} or
+                           (e.get('class') is not None and e.get('class') != 'ColorScheme-Text')
+                           for e in svg.iter()):
+                        errors.append(f'{master}: Devices artwork must be monochrome Text')
     for alias, target in DEVICES['directory_aliases'].items():
         p = devices / alias
         if not p.is_symlink() or str(p.readlink()) != target:
             errors.append(f'{p}: missing or changed size-directory alias')
     for rel, target in DEVICES['lookup_aliases'].items():
         p = tree / rel
-        if not p.is_symlink() or str(p.readlink()) != target:
+        master = p.with_name(target)
+        if not p.is_symlink() or str(p.readlink()) != target or not master.is_file() or master.is_symlink():
             errors.append(f'{p}: missing or changed Devices lookup alias')
     inventory = json.loads((ROOT / 'metadata/migration.json').read_text())['icons']
     if set(DEVICES['migration_dispositions']) != {i['old'] for i in inventory if i['path'].startswith('devices/')}:

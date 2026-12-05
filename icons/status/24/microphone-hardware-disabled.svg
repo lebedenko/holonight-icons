@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<style id="current-color-scheme" type="text/css">
+ .ColorScheme-Text { color:#e7edf5; }
+ .ColorScheme-Background { color:#0c1118; }
+ .ColorScheme-Highlight { color:#5ea2ff; }
+ .ColorScheme-Accent { color:#5ea2ff; }
+ .ColorScheme-HighlightedText { color:#081018; }
+ .ColorScheme-PositiveText { color:#79d97f; }
+ .ColorScheme-NeutralText { color:#f2c46b; }
+ .ColorScheme-NegativeText { color:#ff718c; }
+</style>
+  <g class="ColorScheme-Text" fill="currentColor">
+    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h11l4 4v6H4Z M19 12h2m-2 3h2"/>
+    <path d="M6 3h1.7v3H6ZM10 3h1.7v3H10ZM6 18h1.7v3H6ZM10 18h1.7v3H10ZM8 10l4 4-1.2 1.2-4-4ZM12 10l1.2 1.2-4 4L8 14Z"/>
+  </g>
+</svg>

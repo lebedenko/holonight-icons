@@ -101,3 +101,10 @@ path = ["icons/places/**/*.svg"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Andrii L <lebeden@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# First-party volume limit and microphone status artwork and aliases.
+[[annotations]]
+path = ["icons/status/24/audio-volume-high-warning*.svg", "icons/status/24/audio-volume-high-danger*.svg", "icons/status/24/audio-volume-overamplified*.svg", "icons/status/24/microphone-*.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Andrii L <lebeden@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"

@@ -90,6 +90,56 @@
         "HoloNight-accentViolet": "accentViolet"
       },
       "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/audio-card.svg",
+      "output": "devices/32/audio-card.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party audio device master using the Devices accent gradient."
+    },
+    {
+      "source": "icons/devices/32/audio-speakers.svg",
+      "output": "devices/32/audio-speakers.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party audio device master using the Devices accent gradient."
+    },
+    {
+      "source": "icons/devices/32/audio-input-microphone.svg",
+      "output": "devices/32/audio-input-microphone.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party audio device master using the Devices accent gradient."
+    },
+    {
+      "source": "icons/devices/32/audio-handsfree.svg",
+      "output": "devices/32/audio-handsfree.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party audio device master using the Devices accent gradient."
+    },
+    {
+      "source": "icons/devices/32/audio-spdif.svg",
+      "output": "devices/32/audio-spdif.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party audio device master using the Devices accent gradient."
     }
   ]
 }

@@ -20,3 +20,19 @@ The Status checks compare direct and inherited Qt lookups from 16 through 512 px
 at both scales and verify local GTK 3/4 recoloring of each symbolic alias.
 The Qt outline sheets in `build/previews` cover 16, 20, 22, 24 and 32 px on light
 and dark surfaces at both scales.
+
+## Volume limits and microphone Status
+
+`audio-volume-high-warning` adds an exclamation mark and
+`audio-volume-high-danger` adds an octagonal stop mark. Both keep the existing
+speaker outline. `audio-volume-overamplified` aliases the warning master.
+Each name has a matching `-symbolic` spelling.
+
+`microphone-sensitivity-low`, `microphone-sensitivity-medium` and
+`microphone-sensitivity-high` share a microphone outline with one, two and
+three ascending meter bars. `microphone-sensitivity-muted` uses an ×.
+`microphone-disabled` uses a slashed microphone and
+`microphone-hardware-disabled` uses a crossed hardware switch. All six ship
+ordinary and symbolic names using the same 24 px semantic masters.
+
+See the [cross-project audio icon contract](../../docs/initiatives/audio-icon-coverage.md).

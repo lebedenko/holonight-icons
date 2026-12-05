@@ -158,15 +158,16 @@ void deviceReview(const QString& root) {
   for (const auto value : names) {
     for (bool symbolic : {false, true}) {
       const auto base = value.toString();
-      const QList<int> sizes{16, 22, 24, 32};
+      const QList<int> sizes{16, 20, 22, 24, 32};
       const int cell = 82;
       const int label = 160;
       const int height = (4 * 3 * 82) + 45;
-      QImage sheet(label + (8 * cell), height, QImage::Format_ARGB32_Premultiplied);
+      QImage sheet(label + (10 * cell), height, QImage::Format_ARGB32_Premultiplied);
       sheet.fill(Qt::white);
       QPainter painter(&sheet);
       painter.setPen(Qt::black);
-      painter.drawText(8, 24, base + (symbolic ? " symbolic" : " regular") + " — 16 / 22 / 24 / 32 px; 1× then 2×");
+      painter.drawText(8, 24,
+                       base + (symbolic ? " symbolic" : " regular") + " — 16 / 20 / 22 / 24 / 32 px; 1× then 2×");
       int row = 0;
       for (const QString theme : {"HoloNight", "HoloNight-Dark"}) {
         for (bool dark : {false, true}) {
@@ -175,7 +176,7 @@ void deviceReview(const QString& root) {
           for (int state = 0; state < 3; ++state, ++row) {
             const int pixelY = 40 + (row * 82);
             const QColor surface = state == 1 ? QColor("#385b83") : background;
-            painter.fillRect(label, pixelY, 8 * cell, 82, surface);
+            painter.fillRect(label, pixelY, 10 * cell, 82, surface);
             painter.setPen(Qt::black);
             painter.drawText(QRect(4, pixelY, label - 8, 82), Qt::AlignVCenter,
                              theme + (dark ? " dark " : " light ") + stateName(state));
@@ -458,6 +459,54 @@ void actionsChecks(const QString& root) {
   }
   QIcon::setThemeSearchPaths({root});
 }
+// Exercise every Devices name directly and through an isolated inheriting theme.
+void devicesChecks(const QString& root) {
+  const auto devices = QJsonDocument::fromJson(read(root + "/../metadata/devices.json")).object();
+  QMap<QString, QString> deviceNames;
+  for (const auto value : devices["proof_names"].toArray()) {
+    const auto base = value.toString();
+    deviceNames[base] = base;
+    deviceNames[base + "-symbolic"] = base + "-symbolic";
+  }
+  const auto deviceAliases = devices["lookup_aliases"].toObject();
+  for (auto iterator = deviceAliases.begin(); iterator != deviceAliases.end(); ++iterator) {
+    deviceNames[QFileInfo(iterator.key()).baseName()] = QFileInfo(iterator.value().toString()).baseName();
+  }
+  QTemporaryDir temporary;
+  require(temporary.isValid(), "Cannot create Devices inheritance fixture");
+  QIcon::setThemeSearchPaths({temporary.path(), root});
+  for (const QString theme : {"HoloNight", "HoloNight-Dark"}) {
+    const auto wrapper = "DevicesProof-" + theme;
+    QDir().mkpath(temporary.path() + '/' + wrapper);
+    QFile index(temporary.path() + '/' + wrapper + "/index.theme");
+    require(index.open(QIODevice::WriteOnly), "Cannot write Devices inheritance fixture");
+    index.write(("[Icon Theme]\nName=" + wrapper + "\nInherits=" + theme + "\nDirectories=\n").toUtf8());
+    index.close();
+    for (const auto& selected : {theme, wrapper}) {
+      QIcon::setThemeName(selected);
+      for (int size : {16, 20, 22, 24, 32, 48, 64, 96, 128, 256, 512}) {
+        for (int scale : {1, 2}) {
+          for (auto iterator = deviceNames.begin(); iterator != deviceNames.end(); ++iterator) {
+            const bool smallMaster = size < 32 || iterator.key().endsWith("-symbolic");
+            const auto rel = QString(smallMaster ? "24/" : "32/") + iterator.value() + ".svg";
+            const auto expected = plain(read(root + '/' + theme + "/devices/" + rel), size * scale);
+            const auto icon = QIcon::fromTheme(iterator.key());
+            require(!icon.isNull(), "Missing Devices lookup: " + iterator.key());
+            const auto actual = icon.pixmap(QSize(size, size), static_cast<qreal>(scale))
+                                    .toImage()
+                                    .convertToFormat(QImage::Format_ARGB32_Premultiplied);
+            require(actual == expected, QString("Devices master lookup mismatch: %1 %2 @%3 in %4")
+                                            .arg(iterator.key())
+                                            .arg(size)
+                                            .arg(scale)
+                                            .arg(selected));
+          }
+        }
+      }
+    }
+  }
+  QIcon::setThemeSearchPaths({root});
+}
 void statusChecks(const QString& root) {
   const auto spec = QJsonDocument::fromJson(read(root + "/../metadata/status.json")).object();
   QMap<QString, QString> names;
@@ -709,6 +758,7 @@ void checks(const QString& root) {
   placesShadingChecks(root);
   actionsChecks(root);
   statusChecks(root);
+  devicesChecks(root);
   mimetypesChecks(root);
   fallbackChecks(root);
   masterLookupChecks(root, "places");
@@ -842,37 +892,6 @@ void checks(const QString& root) {
                                   .toImage()
                                   .convertToFormat(QImage::Format_ARGB32_Premultiplied);
           require(actual == expected, QString("Applications lookup mismatch: %1 %2 @%3 in %4")
-                                          .arg(iterator.key())
-                                          .arg(size)
-                                          .arg(scale)
-                                          .arg(theme));
-        }
-      }
-    }
-    const auto devices = QJsonDocument::fromJson(read(root + "/../metadata/devices.json")).object();
-    QMap<QString, QString> deviceNames;
-    for (const auto value : devices["proof_names"].toArray()) {
-      const auto base = value.toString();
-      deviceNames[base] = base;
-      deviceNames[base + "-symbolic"] = base + "-symbolic";
-    }
-    const auto deviceAliases = devices["lookup_aliases"].toObject();
-    for (auto iterator = deviceAliases.begin(); iterator != deviceAliases.end(); ++iterator) {
-      deviceNames[QFileInfo(iterator.key()).baseName()] = QFileInfo(iterator.value().toString()).baseName();
-    }
-    for (int size : {16, 20, 22, 24, 32, 48, 64, 96, 128, 256, 512}) {
-      for (int scale : {1, 2}) {
-        for (auto iterator = deviceNames.begin(); iterator != deviceNames.end(); ++iterator) {
-          const bool symbolic = iterator.key().endsWith("-symbolic");
-          const auto rel = symbolic ? "24/" + iterator.value() + ".svg"
-                                    : QString::number(size < 32 ? 24 : 32) + '/' + iterator.value() + ".svg";
-          const auto expected = plain(read(root + '/' + theme + "/devices/" + rel), size * scale);
-          const auto icon = QIcon::fromTheme(iterator.key());
-          require(!icon.isNull(), "Missing Devices lookup: " + iterator.key());
-          const auto actual = icon.pixmap(QSize(size, size), static_cast<qreal>(scale))
-                                  .toImage()
-                                  .convertToFormat(QImage::Format_ARGB32_Premultiplied);
-          require(actual == expected, QString("Devices master lookup mismatch: %1 %2 @%3 in %4")
                                           .arg(iterator.key())
                                           .arg(size)
                                           .arg(scale)

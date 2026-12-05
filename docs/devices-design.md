@@ -1,4 +1,4 @@
-# Devices: nine glyph families
+# Devices glyph families
 
 The supplied `device-icons-moc.png` defines the silhouettes. These icons omit
 its folder bodies and use only the hard disk platter and connector, SSD badge,
@@ -31,12 +31,12 @@ result in Dolphin.
 
 Every non-master size is a relative directory alias directly to its master.
 Symbolic names use ColorScheme-Text/currentColor. Consumer palettes provide
-selection and disabled states. `metadata/devices.json` declares the nine names,
+selection and disabled states. `metadata/devices.json` declares the lookup names,
 retained historical aliases, and explicit retirement of unrelated imported
 Devices names. `metadata/migration.json` stays unchanged.
 
-The nine colorful 32 px regular masters are token templates. Canonical SVGs use Dark defaults;
-the exporter freezes HoloNight light and HoloNight-Dark dark colors. The nine
+The colorful 32 px regular masters are token templates. Canonical SVGs use Dark defaults;
+the exporter freezes HoloNight light and HoloNight-Dark dark colors. The
 symbolic masters remain theme responsive. Retained historical names are
 `drive-removable-media`, `media-flash-sd-mmc`, `media-optical-data` and
 `media-optical-mixed-cd`, including their explicit `-symbolic` spellings.
@@ -69,3 +69,21 @@ the silhouettes and follow the foreground. Ordinary small artwork retains the
 same default-foreground limitation documented for mouse on mismatched surfaces.
 The colorful audio glyphs share one diagonal gradient across their filled and
 outlined details, with glow confined to outlines.
+
+## Audio device lookup
+
+Both variants add `audio-card`, `audio-speakers`, `audio-input-microphone`,
+`audio-handsfree`, and `audio-spdif` as 24 px semantic and 32 px colorful
+masters. Hands-free uses a tabletop speakerphone silhouette. S/PDIF uses an
+optical jack. HDMI and DisplayPort use the inherited `video-display` artwork.
+Audio MIME types continue to resolve through inheritance.
+
+Card, speakers, microphone, headphones, headset and hands-free each have
+explicit Bluetooth, analog, USB, PCI, platform, analog-USB, analog-PCI and
+analog-platform lookup aliases. Both sizes of each regular alias point directly
+to its matching master. Symbolic aliases point directly to the 24 px master.
+`hands-free` and `hands-free-symbolic` follow the same size contract.
+
+The audio provider preserves specific server names and checks active port,
+form factor and digital device identifier in that order for generic names.
+See the [cross-project audio icon contract](../../docs/initiatives/audio-icon-coverage.md).

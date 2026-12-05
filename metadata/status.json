@@ -11,7 +11,15 @@
     "audio-volume-low",
     "audio-volume-medium",
     "audio-volume-high",
-    "audio-volume-muted"
+    "audio-volume-muted",
+    "audio-volume-high-warning",
+    "audio-volume-high-danger",
+    "microphone-sensitivity-muted",
+    "microphone-sensitivity-low",
+    "microphone-sensitivity-medium",
+    "microphone-sensitivity-high",
+    "microphone-disabled",
+    "microphone-hardware-disabled"
   ],
   "lookup_aliases": {
     "status/24/dialog-information-symbolic.svg": "dialog-information.svg",
@@ -22,7 +30,17 @@
     "status/24/audio-volume-low-symbolic.svg": "audio-volume-low.svg",
     "status/24/audio-volume-medium-symbolic.svg": "audio-volume-medium.svg",
     "status/24/audio-volume-high-symbolic.svg": "audio-volume-high.svg",
-    "status/24/audio-volume-muted-symbolic.svg": "audio-volume-muted.svg"
+    "status/24/audio-volume-muted-symbolic.svg": "audio-volume-muted.svg",
+    "status/24/audio-volume-high-warning-symbolic.svg": "audio-volume-high-warning.svg",
+    "status/24/audio-volume-high-danger-symbolic.svg": "audio-volume-high-danger.svg",
+    "status/24/microphone-sensitivity-muted-symbolic.svg": "microphone-sensitivity-muted.svg",
+    "status/24/microphone-sensitivity-low-symbolic.svg": "microphone-sensitivity-low.svg",
+    "status/24/microphone-sensitivity-medium-symbolic.svg": "microphone-sensitivity-medium.svg",
+    "status/24/microphone-sensitivity-high-symbolic.svg": "microphone-sensitivity-high.svg",
+    "status/24/microphone-disabled-symbolic.svg": "microphone-disabled.svg",
+    "status/24/microphone-hardware-disabled-symbolic.svg": "microphone-hardware-disabled.svg",
+    "status/24/audio-volume-overamplified.svg": "audio-volume-high-warning.svg",
+    "status/24/audio-volume-overamplified-symbolic.svg": "audio-volume-high-warning.svg"
   },
   "power_profiles": [
     "power-profile-balanced",

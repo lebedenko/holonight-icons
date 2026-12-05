@@ -34,7 +34,14 @@ def main():
             path = Path(tmp) / suffix
             path.mkdir(mode=0o700)
             env[key] = str(path)
-        result = subprocess.run([str(build / 'kde-check'), str(source), str(output), str(ROOT / "build")], env=env)
+        executable = str(build / 'kde-check')
+        generated = ROOT / 'build'
+        icons = Path(env['XDG_DATA_HOME']) / 'icons'
+        icons.mkdir()
+        for variant in ('HoloNight', 'HoloNight-Dark'):
+            (icons / variant).symlink_to(generated / variant, target_is_directory=True)
+            subprocess.run([executable, '--audio-lookup', str(generated), variant], env=env, check=True)
+        result = subprocess.run([executable, str(source), str(output), str(generated)], env=env)
     print(f'KDE comparison and report: {output}', flush=True)
     raise SystemExit(result.returncode)
 

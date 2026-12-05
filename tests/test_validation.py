@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from build import build
 from install import install
 from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, STATUS, PALETTES, STYLE, directories, recolor
-from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_status, validate_power_profiles
+from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_devices, validate_status, validate_power_profiles
 
 
 class SvgTests(unittest.TestCase):
@@ -27,7 +27,9 @@ class SvgTests(unittest.TestCase):
             shutil.copytree(SOURCE, tree, symlinks=True)
             self.assertEqual(validate_status(tree), [])
             for name, other in (('dialog-information', 'dialog-error'),
-                                ('audio-volume-low', 'audio-volume-medium')):
+                                ('audio-volume-low', 'audio-volume-medium'),
+                                ('audio-volume-high-warning', 'audio-volume-high-danger'),
+                                ('microphone-sensitivity-high', 'microphone-sensitivity-medium')):
                 with self.subTest(name=name):
                     master = tree / 'status/24' / f'{name}.svg'
                     original = master.read_text()
@@ -222,12 +224,12 @@ class ThemeTests(unittest.TestCase):
                          {'24', '32', *DEVICES['directory_aliases']})
         for alias, target in DEVICES['directory_aliases'].items():
             self.assertEqual(str((tree/alias).readlink()), target)
-        self.assertEqual(len(DEVICES['proof_names']), 9)
+        self.assertEqual(len(DEVICES['proof_names']), 14)
         for name in DEVICES['proof_names']:
             for size in (24,32):
                 self.assertTrue((tree/str(size)/f'{name}.svg').is_file())
             self.assertEqual((tree/'24'/f'{name}-symbolic.svg').readlink(), Path(f'{name}.svg'))
-        for name in ('input-keyboard', 'audio-headphones', 'audio-headset'):
+        for name in ('input-keyboard', 'audio-headphones', 'audio-headset', 'audio-card'):
             for suffix in ('', '-symbolic'):
                 item = DEVICES['migration_dispositions'][f'symbolic/devices/{name}{suffix}.svg']
                 self.assertEqual(item['status'], 'replacement')
@@ -244,6 +246,46 @@ class ThemeTests(unittest.TestCase):
         for item in DEVICES['migration_dispositions'].values():
             if item['status'] == 'retired':
                 self.assertFalse((SOURCE/item['path']).exists())
+
+    def test_audio_lookup_names_resolve_directly_to_their_masters(self):
+        device_stems = ('audio-card', 'audio-speakers', 'audio-input-microphone',
+                        'audio-headphones', 'audio-headset', 'audio-handsfree')
+        status_stems = ('audio-volume-high-warning', 'audio-volume-high-danger',
+                        'microphone-sensitivity-muted', 'microphone-sensitivity-low',
+                        'microphone-sensitivity-medium', 'microphone-sensitivity-high',
+                        'microphone-disabled', 'microphone-hardware-disabled')
+        connections = ('bluetooth', 'analog', 'usb', 'pci', 'platform',
+                       'analog-usb', 'analog-pci', 'analog-platform')
+        for tree in [SOURCE, *(BUILD / name for name in VARIANTS)]:
+            for stem in status_stems:
+                master = tree / 'status/24' / f'{stem}.svg'
+                self.assertTrue(master.is_file() and not master.is_symlink(), master)
+                self.assertEqual(master.with_name(f'{stem}-symbolic.svg').readlink(), Path(master.name))
+            for suffix in ('', '-symbolic'):
+                path = tree / 'status/24' / f'audio-volume-overamplified{suffix}.svg'
+                self.assertEqual(path.readlink(), Path('audio-volume-high-warning.svg'))
+            aliases = [(f'{stem}-{connection}', stem) for stem in device_stems for connection in connections]
+            aliases.append(('hands-free', 'audio-handsfree'))
+            for name, stem in aliases:
+                for size, suffix in ((24, ''), (32, ''), (24, '-symbolic')):
+                    path = tree / 'devices' / str(size) / f'{name}{suffix}.svg'
+                    self.assertEqual(path.readlink(), Path(f'{stem}.svg'))
+                    self.assertTrue(path.is_file(), path)
+
+    def test_audio_device_validator_rejects_wrong_master_and_semantic_paint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp) / 'icons'
+            shutil.copytree(SOURCE, tree, symlinks=True)
+            alias = tree / 'devices/24/audio-headset-analog-usb-symbolic.svg'
+            alias.unlink()
+            alias.symlink_to('audio-headphones.svg')
+            self.assertIn(f'{alias}: missing or changed Devices lookup alias', validate_devices(tree))
+            master = tree / 'devices/24/audio-speakers.svg'
+            master.write_text(master.read_text().replace('class="ColorScheme-Text"', 'class="ColorScheme-Accent"'))
+            self.assertIn(f'{master}: Devices artwork must be monochrome Text', validate_devices(tree))
+            master.unlink()
+            master.symlink_to('audio-card.svg')
+            self.assertIn(f'{master}: missing real Devices master', validate_devices(tree))
 
     def test_alias_failures(self):
         with tempfile.TemporaryDirectory() as tmp:

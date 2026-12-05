@@ -106,7 +106,7 @@ unrelated historical artwork remains deferred.
 ## Explicit token templates
 
 `metadata/templates.json` is the only authority for on-demand artwork recoloring;
-it lists nine colorful 32 px Devices glyph types. Places retains native semantic
+it lists fourteen colorful 32 px Devices glyph types. Places retains native semantic
 Accent/Text paint and an exact element exemption for fixed back/tab shading: one `back-shading` path
 duplicates the back silhouette immediately after the Accent back, using black at
 35% opacity. The front stays exact Accent; Text glyphs and open-folder paper
@@ -174,7 +174,7 @@ and visual review on both backgrounds.
 
 The [notification specification](notification-design.md) defines five original
 monochrome Text glyphs and explicit symbolic aliases. The
-[volume specification](audio-volume-design.md) defines four speaker states.
+[volume specification](audio-volume-design.md) defines speaker and microphone states.
 Status metadata validates the declared dialog, volume and migrated power-profile
 names. These glyphs stay monochrome at every requested size. Consumers supply
 notification accents. Keep all aliases local and verify direct/inherited Qt lookup
