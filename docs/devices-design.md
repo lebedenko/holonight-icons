@@ -23,7 +23,8 @@ remain filled without expanded glow. Virtual-keyboard names remain retired.
 | Every symbolic request | 24 monochrome via a same-directory `-symbolic` link |
 
 The 24 px regular masters and explicit symbolic names share the same semantic
-monochrome artwork. Historical `24/symbolic/` paths remain compatibility links. Verify ordinary and
+monochrome artwork. The former `24/symbolic/` paths have been retired. Direct
+callers should use the corresponding files under `24/`. Verify ordinary and
 `-symbolic` aliases with generated `index.theme` lookup at every advertised size,
 scale 2, and through representative inheritance before claiming the small-size
 result in Dolphin.
@@ -38,7 +39,7 @@ The nine colorful 32 px regular masters are token templates. Canonical SVGs use 
 the exporter freezes HoloNight light and HoloNight-Dark dark colors. The nine
 symbolic masters remain theme responsive. Retained historical names are
 `drive-removable-media`, `media-flash-sd-mmc`, `media-optical-data` and
-`media-optical-mixed-cd`, including their symbolic-directory spellings.
+`media-optical-mixed-cd`, including their explicit `-symbolic` spellings.
 
 Visual review on 2026-09-27 covered both variants on light and dark backgrounds
 at 16/22/24/32 px and 2×, plus selected surfaces and 45% disabled opacity.

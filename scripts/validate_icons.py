@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from templates import manifest, default_output, validate_frozen
-from theme import ROOT, SOURCE, BUILD, VARIANTS, ROLES, PLACES, DEVICES, ACTIONS, MASTER_CONTEXTS, APPS, SCALED_CONTEXTS, directories, directory_metadata, recolor
+from theme import ROOT, SOURCE, BUILD, VARIANTS, ROLES, PLACES, DEVICES, ACTIONS, MASTER_CONTEXTS, APPS, STATUS, SCALED_CONTEXTS, directories, directory_metadata, recolor
 
 SHAPES = {'path','rect','circle','ellipse','polygon','polyline','line','use','text','image'}
 CSS_RULE = re.compile(r'\.ColorScheme-([A-Za-z]+)\s*\{\s*color\s*:\s*(#[0-9a-fA-F]{6})\s*;?\s*\}')
@@ -192,7 +192,6 @@ def validate_devices(tree):
     if set(DEVICES['migration_dispositions']) != {i['old'] for i in inventory if i['path'].startswith('devices/')}:
         errors.append('Devices dispositions must cover exactly historical Devices entries')
     expected = {f'{size}/{name}.svg' for size in (24,32) for name in DEVICES['proof_names']}
-    expected |= {f'24/symbolic/{name}-symbolic.svg' for name in DEVICES['proof_names']}
     expected |= {p.removeprefix('devices/') for p in DEVICES['lookup_aliases']}
     actual = {str(p.relative_to(devices)) for p in devices.rglob('*.svg')}
     if actual != expected: errors.append('Devices artwork inventory differs from declared families and aliases')
@@ -242,10 +241,9 @@ def validate_actions(tree):
 
 def validate_notifications(tree):
     """Validate only the declared Status notification subset."""
-    spec = json.loads((ROOT / 'metadata/status.json').read_text())
     errors = []
-    masters = [(f'status/24/{name}.svg', 24) for name in spec['proof_names']]
-    aliases = dict(spec['lookup_aliases'])
+    masters = [(f'status/24/{name}.svg', 24) for name in STATUS['proof_names']]
+    aliases = STATUS['lookup_aliases']
     for rel, size in masters:
         path = tree / rel
         if not path.is_file() or path.is_symlink():
@@ -265,6 +263,27 @@ def validate_notifications(tree):
         path = tree / rel
         if not path.is_symlink() or str(path.readlink()) != target or not path.is_file():
             errors.append(f'{path}: missing or changed notification alias')
+    return errors
+
+
+def validate_power_profiles(tree):
+    errors = []
+    expected = {}
+    for name in STATUS['power_profiles']:
+        master = f'{name}-symbolic.svg'
+        alias = f'{name}.svg'
+        expected[f'status/24/symbolic/{master}'] = None
+        expected[f'status/24/symbolic/{alias}'] = f'status/24/symbolic/{master}'
+        path = tree / 'status/24' / master
+        if not path.is_file() or path.is_symlink():
+            errors.append(f'{path}: missing real power-profile master')
+        path = tree / 'status/24' / alias
+        if not path.is_symlink() or path.readlink() != Path(master) or not path.is_file():
+            errors.append(f'{path}: missing or changed power-profile alias')
+    inventory = json.loads((ROOT / 'metadata/migration.json').read_text())['icons']
+    historical = {i['path']: i.get('target') for i in inventory if i['path'].startswith('status/24/symbolic/')}
+    if historical != expected:
+        errors.append('Power profiles must cover exactly the historical symbolic Status entries')
     return errors
 
 
@@ -323,14 +342,14 @@ def validate_source(tree=SOURCE):
     except (ValueError, KeyError, OSError) as exc:
         return errors + [str(exc)]
     for path in sorted(tree.rglob('*.svg')):
-        if path.is_symlink():
-            continue
         rel = path.relative_to(tree)
         try:
             native = int(rel.parts[1])
             directory_metadata(str(rel.parent))
         except (ValueError, KeyError, IndexError):
             errors.append(f'{rel}: invalid context/size directory')
+            continue
+        if path.is_symlink():
             continue
         if str(rel) in templates:
             try:
@@ -348,6 +367,7 @@ def validate_source(tree=SOURCE):
             continue
         errors.extend(f'{rel}: {e}' for e in validate_svg(path,exemptions.get(str(rel)),native))
     errors.extend(validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_notifications(tree))
+    errors.extend(validate_power_profiles(tree))
     inventory = json.loads((ROOT / 'metadata/migration.json').read_text())['icons']
     errors.extend(validate_apps(tree))
     app_dispositions = APPS['migration_dispositions']
@@ -368,7 +388,9 @@ def validate_source(tree=SOURCE):
             continue
         if item['path'].startswith('devices/'):
             disposition = DEVICES['migration_dispositions'].get(item['old'], {})
-            if disposition.get('path') != item['path'] or not disposition.get('rationale'):
+            rel = item['path'].replace('/24/symbolic/', '/24/')
+            path = tree / rel
+            if disposition.get('path') != rel or not disposition.get('rationale'):
                 errors.append(f'{path}: missing Devices disposition')
             elif disposition.get('status') == 'retired':
                 if path.exists(): errors.append(f'{path}: retired name unexpectedly present')
@@ -376,6 +398,8 @@ def validate_source(tree=SOURCE):
                 if not path.is_file() or path.resolve() != (tree / disposition.get('target', '')).resolve():
                     errors.append(f'{path}: Devices replacement target changed')
             else: errors.append(f'{path}: invalid Devices disposition')
+            continue
+        if item['path'].startswith('status/24/symbolic/'):
             continue
         if not path.is_file():
             errors.append(f'missing migrated lookup name: {item["old"]}')
@@ -390,6 +414,7 @@ def validate_source(tree=SOURCE):
 
 def validate_theme(tree, name):
     errors = alias_errors(tree) + validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_notifications(tree) + validate_apps(tree)
+    errors.extend(validate_power_profiles(tree))
     try:
         config = configparser.ConfigParser(interpolation=None, strict=True)
         config.read_string((tree / 'index.theme').read_text())

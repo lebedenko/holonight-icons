@@ -62,11 +62,11 @@ corresponding backup directory under its original theme name. Available GTK icon
 cache and KDE service cache tools are refreshed without a distribution-specific
 menu prefix. `--no-cache` is available for isolated installation tests.
 
-Canonical artwork lives in `icons/<context>/<native-size>/`. A `symbolic/`
-subdirectory preserves separate representations with the same lookup name.
-The shared generator lists only populated directories, with full-color lookup
-precedence retained. SVG size ranges describe scalability, not independently
-authored small-size designs. The migration inventory records every former master
+Canonical artwork and aliases live in `icons/<context>/<native-size>/`.
+Explicit `-symbolic.svg` names sit alongside unsuffixed names. Direct callers
+of former `24/symbolic/` paths should open the files in `24/`.
+The shared generator lists populated directories and declared size aliases.
+SVG size ranges describe scalability, not independently authored small-size designs. The migration inventory records every former master
 and alias. Generated themes carry licensing and attribution alongside the icons.
 
 ```sh

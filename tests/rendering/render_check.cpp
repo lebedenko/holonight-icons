@@ -85,7 +85,7 @@ void previews(const QString& root, const QString& previewName, int previewSize) 
         if (!previewName.isEmpty() && QFileInfo(path).baseName() != previewName) {
           continue;
         }
-        const auto family = rel.contains("/symbolic/") ? QString("symbolic") : rel.section('/', 0, 0);
+        const auto family = rel.section('/', 0, 0);
         families[family].append(path);
       }
       for (auto familyIterator = families.begin(); familyIterator != families.end(); ++familyIterator) {
@@ -458,7 +458,7 @@ void actionsChecks(const QString& root) {
   }
   QIcon::setThemeSearchPaths({root});
 }
-void notificationChecks(const QString& root) {
+void statusChecks(const QString& root) {
   const auto spec = QJsonDocument::fromJson(read(root + "/../metadata/status.json")).object();
   QMap<QString, QString> names;
   for (const auto value : spec["proof_names"].toArray()) {
@@ -468,14 +468,20 @@ void notificationChecks(const QString& root) {
   for (auto iterator = aliases.begin(); iterator != aliases.end(); ++iterator) {
     names[QFileInfo(iterator.key()).baseName()] = QFileInfo(iterator.value().toString()).baseName();
   }
+  for (const auto value : spec["power_profiles"].toArray()) {
+    const auto name = value.toString();
+    const auto symbolic = name + "-symbolic";
+    names[name] = symbolic;
+    names[symbolic] = symbolic;
+  }
   QTemporaryDir temporary;
-  require(temporary.isValid(), "Cannot create Notification inheritance fixture");
+  require(temporary.isValid(), "Cannot create Status inheritance fixture");
   QIcon::setThemeSearchPaths({temporary.path(), root});
   for (const QString theme : {"HoloNight", "HoloNight-Dark"}) {
-    const auto wrapper = "NotificationProof-" + theme;
+    const auto wrapper = "StatusProof-" + theme;
     QDir().mkpath(temporary.path() + '/' + wrapper);
     QFile index(temporary.path() + '/' + wrapper + "/index.theme");
-    require(index.open(QIODevice::WriteOnly), "Cannot write Notification inheritance fixture");
+    require(index.open(QIODevice::WriteOnly), "Cannot write Status inheritance fixture");
     index.write(("[Icon Theme]\nName=" + wrapper + "\nInherits=" + theme + "\nDirectories=\n").toUtf8());
     index.close();
     for (const auto& selected : {theme, wrapper}) {
@@ -483,14 +489,14 @@ void notificationChecks(const QString& root) {
       for (int size : {16, 20, 22, 24, 32, 48, 64, 96, 128, 256, 512}) {
         for (int scale : {1, 2}) {
           for (auto iterator = names.begin(); iterator != names.end(); ++iterator) {
-            const auto path = root + '/' + theme + "/status/" + QString::number(24) + '/' + iterator.value() + ".svg";
+            const auto path = root + '/' + theme + "/status/24/" + iterator.value() + ".svg";
             const auto expected = plain(read(path), size * scale);
             const auto icon = QIcon::fromTheme(iterator.key());
-            require(!icon.isNull(), "Missing Notification lookup: " + iterator.key());
+            require(!icon.isNull(), "Missing Status lookup: " + iterator.key());
             const auto actual = icon.pixmap(QSize(size, size), static_cast<qreal>(scale))
                                     .toImage()
                                     .convertToFormat(QImage::Format_ARGB32_Premultiplied);
-            require(actual == expected, QString("Notification master lookup mismatch: %1 %2 @%3 in %4")
+            require(actual == expected, QString("Status master lookup mismatch: %1 %2 @%3 in %4")
                                             .arg(iterator.key())
                                             .arg(size)
                                             .arg(scale)
@@ -702,7 +708,7 @@ void placesShadingChecks(const QString& root) {
 void checks(const QString& root) {
   placesShadingChecks(root);
   actionsChecks(root);
-  notificationChecks(root);
+  statusChecks(root);
   mimetypesChecks(root);
   fallbackChecks(root);
   masterLookupChecks(root, "places");
@@ -852,9 +858,6 @@ void checks(const QString& root) {
     }
     const auto deviceAliases = devices["lookup_aliases"].toObject();
     for (auto iterator = deviceAliases.begin(); iterator != deviceAliases.end(); ++iterator) {
-      if (iterator.key().contains("/symbolic/") && !iterator.key().endsWith("-symbolic.svg")) {
-        continue;
-      }
       deviceNames[QFileInfo(iterator.key()).baseName()] = QFileInfo(iterator.value().toString()).baseName();
     }
     for (int size : {16, 20, 22, 24, 32, 48, 64, 96, 128, 256, 512}) {

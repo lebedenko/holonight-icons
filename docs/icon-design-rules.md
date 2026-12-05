@@ -2,7 +2,9 @@
 
 The canonical tree is `icons/<context>/<native-size>/`. Keep the original canvas
 and proportions; the native size is the longer viewBox dimension. Panel artwork belongs in `status`. Full-color and
-symbolic representations may coexist under `<size>/` and `<size>/symbolic/`.
+symbolic representations live together under `<size>/`, with each filename
+appearing once per context and size. Direct paths formerly under `24/symbolic/`
+now resolve through their flat counterparts under `24/`.
 Relative SVG aliases stay within the theme. Only the relative, same-context size-directory aliases declared in
 `metadata/places.json`, `metadata/devices.json` and `metadata/actions.json` are
 permitted. They explicitly advertise scaled reuse;
@@ -172,7 +174,7 @@ and visual review on both backgrounds.
 
 The [notification specification](notification-design.md) defines five original
 monochrome Text glyphs and explicit symbolic aliases. Status metadata validates
-only its declared dialog subset. These glyphs stay monochrome at every requested
+the declared dialog and migrated power-profile names. These glyphs stay monochrome at every requested
 size. Consumers supply
 notification accents. Keep all aliases local and verify direct/inherited Qt lookup
 and GTK 3/4 symbolic recoloring at every advertised size and both scales.

@@ -16,6 +16,7 @@ PLACES = json.loads((ROOT / 'metadata/places.json').read_text())
 DEVICES = json.loads((ROOT / 'metadata/devices.json').read_text())
 ACTIONS = json.loads((ROOT / 'metadata/actions.json').read_text())
 APPS = json.loads((ROOT / 'metadata/apps.json').read_text())
+STATUS = json.loads((ROOT / 'metadata/status.json').read_text())
 SCALED_CONTEXTS = {'apps', 'places', 'devices', 'actions', 'status'}
 MASTER_CONTEXTS = {'places': PLACES, 'devices': DEVICES, 'actions': ACTIONS}
 STYLE = re.compile(r'''(<style\b[^>]*\bid\s*=\s*["']current-color-scheme["'][^>]*>)(.*?)(</style>)''', re.S)
@@ -32,24 +33,21 @@ def recolor(text, variant):
 
 
 def directories(source=SOURCE):
-    # Full-color names precede same-size symbolic aliases, as in the old index.
     dirs = {str(p.parent.relative_to(source)) for p in source.rglob('*.svg')}
     for context, spec in MASTER_CONTEXTS.items():
         for alias in [*map(str, spec['authored_sizes']), *spec['directory_aliases']]:
-            for suffix in ('', '/symbolic'):
-                if (source / context / (alias + suffix)).is_dir():
-                    dirs.add(context + '/' + alias + suffix)
-    return sorted(dirs,
-                  key=lambda s: ('symbolic' in s.split('/'), s))
+            if (source / context / alias).is_dir():
+                dirs.add(context + '/' + alias)
+    return sorted(dirs)
 
 
 def directory_metadata(directory):
     scaled = directory.endswith('/.')
-    context, native, *suffix = directory.removesuffix('/.').split('/')
+    context, native = directory.removesuffix('/.').split('/')
     size = int(native)
-    if size < 16 or size > 512 or suffix not in ([], ['symbolic']):
-        raise ValueError('invalid native size or representation directory')
-    maximum = max(size, 32 if suffix or context in ('actions','status') else 512)
+    if size < 16 or size > 512 or native != str(size):
+        raise ValueError('invalid native size directory')
+    maximum = max(size, 32 if context in ('actions','status') else 512)
     result = {'Context':CONTEXTS[context], 'Size':str(size), 'Type':'Scalable',
             'MinSize':str(size) if context in MASTER_CONTEXTS else '16',
             'MaxSize':str(size) if context in MASTER_CONTEXTS else str(maximum)}

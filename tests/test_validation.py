@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build import build
 from install import install
-from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, PALETTES, STYLE, directories, recolor
-from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_notifications
+from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, STATUS, PALETTES, STYLE, directories, recolor
+from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_notifications, validate_power_profiles
 
 
 class SvgTests(unittest.TestCase):
@@ -120,6 +120,37 @@ class ThemeTests(unittest.TestCase):
             if tree != SOURCE:
                 self.assertNotIn('mimetypes', (tree / 'index.theme').read_text().lower())
 
+    def test_flat_symbolic_layout(self):
+        for tree in [SOURCE, *(BUILD / name for name in VARIANTS)]:
+            with self.subTest(tree=tree):
+                self.assertFalse(list(tree.rglob('symbolic')))
+                if tree != SOURCE:
+                    self.assertNotIn('/symbolic', (tree / 'index.theme').read_text())
+                for name in STATUS['power_profiles']:
+                    path = tree / 'status/24' / f'{name}.svg'
+                    self.assertEqual(path.readlink(), Path(f'{name}-symbolic.svg'))
+                    self.assertEqual(path.resolve(strict=True), path.parent / f'{name}-symbolic.svg')
+
+    def test_nested_svg_alias_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp) / 'icons'
+            shutil.copytree(SOURCE, tree, symlinks=True)
+            nested = tree / 'status/24/symbolic'
+            nested.mkdir()
+            (nested / 'dialog-information-symbolic.svg').symlink_to('../dialog-information.svg')
+            self.assertIn('status/24/symbolic/dialog-information-symbolic.svg: invalid context/size directory',
+                          validate_source(tree))
+
+    def test_power_profile_alias_must_point_to_its_local_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp) / 'icons'
+            shutil.copytree(SOURCE, tree, symlinks=True)
+            name, other, *_ = STATUS['power_profiles']
+            path = tree / 'status/24' / f'{name}.svg'
+            path.unlink()
+            path.symlink_to(f'{other}-symbolic.svg')
+            self.assertIn(f'{path}: missing or changed power-profile alias', validate_power_profiles(tree))
+
     def test_application_imports_and_aliases(self):
         import hashlib
         self.assertFalse((SOURCE / "apps/170").exists())
@@ -189,13 +220,12 @@ class ThemeTests(unittest.TestCase):
             for size in (24,32):
                 self.assertTrue((tree/str(size)/f'{name}.svg').is_file())
             self.assertEqual((tree/'24'/f'{name}-symbolic.svg').readlink(), Path(f'{name}.svg'))
-            self.assertEqual((tree/'24'/f'{name}.svg').read_bytes(),
-                             (tree/'24/symbolic'/f'{name}-symbolic.svg').read_bytes())
         for name in ('input-keyboard', 'audio-headphones', 'audio-headset'):
             for suffix in ('', '-symbolic'):
                 item = DEVICES['migration_dispositions'][f'symbolic/devices/{name}{suffix}.svg']
                 self.assertEqual(item['status'], 'replacement')
-                self.assertEqual(item['target'], f'devices/24/symbolic/{name}-symbolic.svg')
+                self.assertEqual(item['path'], f'devices/24/{name}{suffix}.svg')
+                self.assertEqual(item['target'], f'devices/24/{name}-symbolic.svg')
                 self.assertEqual((SOURCE/item['path']).resolve(),
                                  (tree/f'24/{name}.svg').resolve())
         for suffix in ('', '-symbolic'):

@@ -15,5 +15,10 @@
     "status/24/dialog-warning-symbolic.svg": "dialog-warning.svg",
     "status/24/dialog-question-symbolic.svg": "dialog-question.svg",
     "status/24/dialog-positive-symbolic.svg": "dialog-positive.svg"
-  }
+  },
+  "power_profiles": [
+    "power-profile-balanced",
+    "power-profile-performance",
+    "power-profile-power-saver"
+  ]
 }
