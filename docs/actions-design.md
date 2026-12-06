@@ -1,4 +1,4 @@
-# Actions: navigation and window close
+# Actions
 
 The supplied drafts in `drafts/actions/` remain reference artwork. The 24 px
 masters preserve their geometry and rounded caps/joins with a 1.7-unit stroke
@@ -28,3 +28,21 @@ window-close preserves Viewer’s diagonals from (6,6) to (18,18) and (18,6) to 
 The close diagonals outline the rounded 1.7-unit strokes as filled capsules. GTK 3
 symbolic conversion otherwise drops straight open paths with no fill area; this
 representation preserves the same geometry and optical weight in Qt and GTK.
+
+## Password visibility
+
+The Show password and Hide password masters adapt both eye paths embedded in the
+installed HoloNight polkit dialog’s `AuthenticationIcon.qml` resource. The paths
+retain the quadratic eye curves and centered pupil, with a diagonal across the
+Hide password eye. The 24-unit artwork fits a 2-unit safe area and uses 1.7-unit
+rounded outlines. The diagonal is a filled capsule so GTK 3 retains it during
+symbolic rendering. The 32-unit masters scale the geometry and weight by 4/3.
+
+| Action | KDE master | KDE symbolic alias | GTK symbolic alias |
+| --- | --- | --- | --- |
+| Show password | `password-show-on` | `password-show-on-symbolic` | `view-reveal-symbolic` |
+| Hide password | `password-show-off` | `password-show-off-symbolic` | `view-conceal-symbolic` |
+
+All four symbolic names are relative same-directory aliases at both master sizes.
+They use the same size lookup and semantic foreground as other Actions icons in
+HoloNight and HoloNight-Dark. [KDE password field](https://github.com/KDE/kirigami/blob/master/src/controls/PasswordField.qml), [GTK password entry](https://github.com/GNOME/gtk/blob/main/gtk/gtkpasswordentry.c).

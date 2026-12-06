@@ -13,7 +13,9 @@
     "chevron-down",
     "chevron-left",
     "chevron-right",
-    "window-close"
+    "window-close",
+    "password-show-on",
+    "password-show-off"
   ],
   "lookup_aliases": {
     "actions/24/go-up.svg": "chevron-up.svg",
@@ -33,6 +35,14 @@
     "actions/32/go-previous.svg": "chevron-left.svg",
     "actions/32/go-previous-symbolic.svg": "chevron-left.svg",
     "actions/24/window-close-symbolic.svg": "window-close.svg",
-    "actions/32/window-close-symbolic.svg": "window-close.svg"
+    "actions/32/window-close-symbolic.svg": "window-close.svg",
+    "actions/24/password-show-on-symbolic.svg": "password-show-on.svg",
+    "actions/24/view-reveal-symbolic.svg": "password-show-on.svg",
+    "actions/24/password-show-off-symbolic.svg": "password-show-off.svg",
+    "actions/24/view-conceal-symbolic.svg": "password-show-off.svg",
+    "actions/32/password-show-on-symbolic.svg": "password-show-on.svg",
+    "actions/32/view-reveal-symbolic.svg": "password-show-on.svg",
+    "actions/32/password-show-off-symbolic.svg": "password-show-off.svg",
+    "actions/32/view-conceal-symbolic.svg": "password-show-off.svg"
   }
 }
