@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build import build
 from install import install
-from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, STATUS, PALETTES, STYLE, directories, recolor
+from theme import BUILD, SOURCE, VARIANTS, APPS, PLACES, DEVICES, ACTIONS, STATUS, PALETTES, STYLE, directories, recolor, scaled_aliases
 from validate_icons import alias_errors, validate_source, validate_svg, validate_theme, validate_actions, validate_apps, validate_status, validate_power_profiles
 
 
@@ -174,10 +174,10 @@ class ThemeTests(unittest.TestCase):
             import configparser
             config = configparser.ConfigParser()
             config.read(BUILD / name / 'index.theme')
-            for section in ('apps/256', 'apps/256/.'):
+            for section in ('apps/256', 'apps/256@2x'):
                 self.assertEqual(config[section]['MinSize'], '16')
                 self.assertEqual(config[section]['MaxSize'], '512')
-            self.assertEqual(config['apps/256/.']['Scale'], '2')
+            self.assertEqual(config['apps/256@2x']['Scale'], '2')
 
     def test_application_mixed_native_sizes(self):
         from theme import index_text
@@ -189,8 +189,8 @@ class ThemeTests(unittest.TestCase):
             shutil.copy2(ROOT / 'tests/fixtures/fixed.svg', directory / 'future.svg')
             self.assertEqual(validate_apps(tree), [])
             text = index_text('HoloNight', tree)
-            self.assertIn('[apps/128/.]', text)
-            self.assertIn('[apps/256/.]', text)
+            self.assertIn('[apps/128@2x]', text)
+            self.assertIn('[apps/256@2x]', text)
 
     def test_application_replacement_and_retirement_mutations(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -359,7 +359,9 @@ class PlacesTests(unittest.TestCase):
     def test_home_structure_and_generated_metadata(self):
         expected = {*map(str, PLACES['authored_sizes']), *PLACES['directory_aliases']}
         for tree in [SOURCE, *(BUILD/name for name in VARIANTS)]:
-            self.assertEqual({p.name for p in (tree/'places').iterdir()}, expected)
+            aliases = {Path(alias).name for alias in scaled_aliases(directories())
+                       if alias.startswith('places/')} if tree != SOURCE else set()
+            self.assertEqual({p.name for p in (tree/'places').iterdir()}, expected | aliases)
             self.assertEqual({str(p.relative_to(tree/'places')) for p in (tree/'places').rglob('*.svg')},
                              {f'{size}/{name}.svg' for name in PLACES['proof_names']
                               if not name.endswith('-symbolic') for size in (24,32)} |
@@ -477,8 +479,11 @@ class ActionsTests(unittest.TestCase):
     def test_masters_navigation_and_exact_metadata(self):
         import configparser
         for tree in [SOURCE, *(BUILD/name for name in VARIANTS)]:
-            self.assertEqual(validate_actions(tree), [])
-            self.assertEqual({p.name for p in (tree/'actions').iterdir()}, {'16','20','22','24','32'})
+            aliases = scaled_aliases(directories()) if tree != SOURCE else {}
+            self.assertEqual(validate_actions(tree, aliases), [])
+            self.assertEqual({p.name for p in (tree/'actions').iterdir()},
+                             {'16','20','22','24','32'} |
+                             {Path(alias).name for alias in aliases if alias.startswith('actions/')})
             for rel, target in ACTIONS['lookup_aliases'].items():
                 self.assertEqual(str((tree/rel).readlink()), target)
                 self.assertEqual((tree/rel).resolve(), (tree/Path(rel).parent/target).resolve())
@@ -486,7 +491,7 @@ class ActionsTests(unittest.TestCase):
             config = configparser.ConfigParser()
             config.read(BUILD/name/'index.theme')
             for size in (16,20,22,24,32):
-                for suffix in ('', '/.'):
+                for suffix in ('', '@2x'):
                     section = config[f'actions/{size}{suffix}']
                     self.assertEqual(section['Size'], str(size))
                     self.assertEqual(section['MinSize'], str(size))

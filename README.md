@@ -65,7 +65,12 @@ menu prefix. `--no-cache` is available for isolated installation tests.
 Canonical artwork and aliases live in `icons/<context>/<native-size>/`.
 Explicit `-symbolic.svg` names sit alongside unsuffixed names. Direct callers
 of former `24/symbolic/` paths should open the files in `24/`.
-The shared generator lists populated directories and declared size aliases.
+Both generated themes use relative `@2x` directory aliases for their scaled entries.
+Devices and Places also get `@3x` aliases at 16, 20, 22 and 24 logical pixels, so ordinary
+names select monochrome artwork at those sizes on 1×, 2× and 3× displays. At 32 logical
+pixels and above, ordinary names select colorful artwork. Explicit `-symbolic` names
+remain monochrome at every size. HoloNight Qt also reads the scale from the original
+`/.` metadata sections in older installed themes.
 SVG size ranges describe scalability, not independently authored small-size designs. The migration inventory records every former master
 and alias. Generated themes carry licensing and attribution alongside the icons.
 
@@ -84,8 +89,8 @@ checkout elsewhere. Tests compile its actual `src/icons/iconrenderer.cpp`; they
 add no dependency to the installed icon themes or Shell. CI pins a known renderer
 revision. `task check` also requires REUSE (`reuse lint`).
 The GTK check requires Python GObject introspection, GTK 3 and GTK 4
-introspection typelibs, Xvfb and `xvfb-run`. On Ubuntu, install `python3-gi`,
-`gir1.2-gtk-3.0`, `gir1.2-gtk-4.0`, `librsvg2-common` and `xvfb`.
+introspection typelibs, `gtk-update-icon-cache`, Xvfb and `xvfb-run`. On Ubuntu, install `python3-gi`,
+`gir1.2-gtk-3.0`, `gir1.2-gtk-4.0`, `librsvg2-common`, `gtk-update-icon-cache` and `xvfb`.
 
 Family contact sheets are generated under `build/previews/` on light and dark
 backgrounds at 16, 22, 24 and 32 pixels, each at 1× and 2×. Read the

@@ -2,7 +2,7 @@
 """Build complete variants; never recolor literal artwork paints."""
 import shutil
 from templates import manifest, default_output
-from theme import BUILD, ROOT, SOURCE, VARIANTS, index_text, recolor
+from theme import BUILD, ROOT, SOURCE, VARIANTS, directories, index_text, recolor, scaled_aliases
 
 
 def bundle_files():
@@ -19,6 +19,7 @@ def build():
         raise ValueError('\n'.join(errors))
     BUILD.mkdir(exist_ok=True)
     templates = {e["output"]: e for e in manifest(ROOT)}
+    aliases = scaled_aliases(directories())
     for name, (variant, _) in VARIANTS.items():
         target = BUILD / name
         if target.exists():
@@ -28,6 +29,8 @@ def build():
             if not path.is_symlink():
                 entry = templates.get(str(path.relative_to(target)))
                 path.write_text(default_output(ROOT, entry, variant) if entry else recolor(path.read_text(), variant))
+        for alias, master in aliases.items():
+            (target / alias).symlink_to(master, target_is_directory=True)
         (target / 'index.theme').write_text(index_text(name))
         shutil.copytree(ROOT / 'LICENSES', target / 'LICENSES')
         shutil.copy2(ROOT / 'THIRD_PARTY_NOTICES.md', target)

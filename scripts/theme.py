@@ -18,6 +18,8 @@ ACTIONS = json.loads((ROOT / 'metadata/actions.json').read_text())
 APPS = json.loads((ROOT / 'metadata/apps.json').read_text())
 STATUS = json.loads((ROOT / 'metadata/status.json').read_text())
 SCALED_CONTEXTS = {'apps', 'places', 'devices', 'actions', 'status'}
+SCALED_SMALL_CONTEXTS = {'places', 'devices'}
+SMALL_SIZES = {'16', '20', '22', '24'}
 MASTER_CONTEXTS = {'places': PLACES, 'devices': DEVICES, 'actions': ACTIONS}
 STYLE = re.compile(r'''(<style\b[^>]*\bid\s*=\s*["']current-color-scheme["'][^>]*>)(.*?)(</style>)''', re.S)
 
@@ -41,9 +43,21 @@ def directories(source=SOURCE):
     return sorted(dirs)
 
 
+def scaled_aliases(dirs):
+    aliases = {}
+    for directory in dirs:
+        context, size = directory.split('/')
+        if context in SCALED_CONTEXTS:
+            target = MASTER_CONTEXTS.get(context, {}).get('directory_aliases', {}).get(size, size)
+            aliases[f'{directory}@2x'] = target
+            if context in SCALED_SMALL_CONTEXTS and size in SMALL_SIZES:
+                aliases[f'{directory}@3x'] = target
+    return aliases
+
+
 def directory_metadata(directory):
-    scaled = directory.endswith('/.')
-    context, native = directory.removesuffix('/.').split('/')
+    base, _, scale = directory.partition('@')
+    context, native = base.split('/')
     size = int(native)
     if size < 16 or size > 512 or native != str(size):
         raise ValueError('invalid native size directory')
@@ -51,17 +65,15 @@ def directory_metadata(directory):
     result = {'Context':CONTEXTS[context], 'Size':str(size), 'Type':'Scalable',
             'MinSize':str(size) if context in MASTER_CONTEXTS else '16',
             'MaxSize':str(size) if context in MASTER_CONTEXTS else str(maximum)}
-    if scaled:
-        result['Scale'] = '2'
+    if scale:
+        result['Scale'] = {'2x': '2', '3x': '3'}[scale]
     return result
 
 
 def index_text(name, source=SOURCE):
     dirs = directories(source)
     result = f'[Icon Theme]\nName={name}\nComment=HoloNight {VARIANTS[name][0]} icon theme\nInherits={VARIANTS[name][1]}\nFollowsColorScheme=true\nDirectories={",".join(dirs)}\n'
-    # Distinct index keys, same directory: QSettings normalizes trailing slashes.
-    # Explicit DPR entries avoid Qt nearest-size fallback shadowing exact masters.
-    scaled = [d + '/.' for d in dirs if d.split('/')[0] in SCALED_CONTEXTS]
+    scaled = list(scaled_aliases(dirs))
     result += 'ScaledDirectories=' + ','.join(scaled) + '\n'
     for directory in dirs + scaled:
         result += f'\n[{directory}]\n' + ''.join(f'{k}={v}\n' for k,v in directory_metadata(directory).items())

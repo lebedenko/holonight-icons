@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from templates import manifest, default_output, validate_frozen
-from theme import ROOT, SOURCE, BUILD, VARIANTS, ROLES, PLACES, DEVICES, ACTIONS, MASTER_CONTEXTS, APPS, STATUS, SCALED_CONTEXTS, directories, directory_metadata, recolor
+from theme import ROOT, SOURCE, BUILD, VARIANTS, ROLES, PLACES, DEVICES, ACTIONS, MASTER_CONTEXTS, APPS, STATUS, scaled_aliases, directories, directory_metadata, recolor
 
 SHAPES = {'path','rect','circle','ellipse','polygon','polyline','line','use','text','image'}
 CSS_RULE = re.compile(r'\.ColorScheme-([A-Za-z]+)\s*\{\s*color\s*:\s*(#[0-9a-fA-F]{6})\s*;?\s*\}')
@@ -123,7 +123,8 @@ def validate_svg(path, exemption=None, native=None):
     return errors
 
 
-def alias_errors(tree):
+def alias_errors(tree, scaled=None):
+    scaled = scaled or {}
     errors = []
     for path in tree.rglob('*'):
         if not path.is_symlink():
@@ -134,7 +135,9 @@ def alias_errors(tree):
             if target.is_dir():
                 context = rel.parent.name
                 spec = MASTER_CONTEXTS.get(context) if rel.parent == Path(context) else None
-                expected = spec['directory_aliases'].get(rel.name) if spec else None
+                expected = scaled.get(str(rel))
+                if expected is None and spec:
+                    expected = spec['directory_aliases'].get(rel.name)
                 if expected is None or str(path.readlink()) != expected or target != (tree / context / expected).absolute() or (tree / context / expected).is_symlink():
                     errors.append(f'{path}: undeclared or invalid size-directory alias')
                 continue
@@ -145,10 +148,11 @@ def alias_errors(tree):
     return errors
 
 
-def validate_places(tree):
+def validate_places(tree, scaled=()):
     errors = []
     places = tree / 'places'
     declared = {*map(str, PLACES['authored_sizes']), *PLACES['directory_aliases']}
+    declared.update(Path(alias).name for alias in scaled if alias.startswith('places/'))
     if not places.is_dir() or places.is_symlink():
         errors.append('Places root must be a real directory')
     elif {p.name for p in places.iterdir()} != declared:
@@ -171,10 +175,11 @@ def validate_places(tree):
     return errors
 
 
-def validate_devices(tree):
+def validate_devices(tree, scaled=()):
     errors = []
     devices = tree / 'devices'
     declared = {*map(str, DEVICES['authored_sizes']), *DEVICES['directory_aliases']}
+    declared.update(Path(alias).name for alias in scaled if alias.startswith('devices/'))
     if not devices.is_dir() or devices.is_symlink() or {p.name for p in devices.iterdir()} != declared:
         errors.append('Devices size directories differ from declared masters and aliases')
     for size in DEVICES['authored_sizes']:
@@ -198,11 +203,12 @@ def validate_devices(tree):
     return errors
 
 
-def validate_actions(tree):
+def validate_actions(tree, scaled=()):
     """Actions have two monochrome masters and only three small-size aliases."""
     errors = []
     actions = tree / 'actions'
     declared = {*map(str, ACTIONS['authored_sizes']), *ACTIONS['directory_aliases']}
+    declared.update(Path(alias).name for alias in scaled if alias.startswith('actions/'))
     if not actions.is_dir() or actions.is_symlink() or {p.name for p in actions.iterdir()} != declared:
         errors.append('Actions size directories differ from declared masters and aliases')
     for size in ACTIONS['authored_sizes']:
@@ -412,7 +418,15 @@ def validate_source(tree=SOURCE):
 
 
 def validate_theme(tree, name):
-    errors = alias_errors(tree) + validate_places(tree) + validate_devices(tree) + validate_actions(tree) + validate_status(tree) + validate_apps(tree)
+    expected_dirs = directories()
+    aliases = scaled_aliases(expected_dirs)
+    errors = alias_errors(tree, aliases)
+    errors.extend(validate_places(tree, aliases) + validate_devices(tree, aliases)
+                  + validate_actions(tree, aliases) + validate_status(tree) + validate_apps(tree))
+    for alias, target in aliases.items():
+        path = tree / alias
+        if not path.is_symlink() or str(path.readlink()) != target:
+            errors.append(f'{alias}: missing or changed scaled-directory alias')
     errors.extend(validate_power_profiles(tree))
     try:
         config = configparser.ConfigParser(interpolation=None, strict=True)
@@ -421,9 +435,9 @@ def validate_theme(tree, name):
         if theme['Name'] != name or theme['Inherits'] != VARIANTS[name][1] or theme['FollowsColorScheme'] != 'true':
             errors.append('invalid theme identity, fallback order or FollowsColorScheme')
         dirs = theme['Directories'].split(',')
-        if dirs != directories():
+        if dirs != expected_dirs:
             errors.append('directory list/duplicate-name precedence differs from source')
-        scaled = [d + '/.' for d in dirs if d.split('/')[0] in SCALED_CONTEXTS]
+        scaled = list(aliases)
         if theme.get('ScaledDirectories', '').split(',') != scaled:
             errors.append('scaled directory metadata differs from source')
         if set(config.sections()) != {'Icon Theme', *dirs, *scaled}:

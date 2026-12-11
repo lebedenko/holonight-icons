@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise GTK's actual symbolic lookup and foreground recoloring."""
+"""Exercise GTK artwork selection and symbolic foreground recoloring."""
 
 import argparse
 from functools import lru_cache
@@ -33,6 +33,8 @@ def require_dependencies():
                 missing.append(f'GTK {version} introspection (gir1.2-gtk-{version})')
     if shutil.which('xvfb-run') is None:
         missing.append('Xvfb (xvfb and xvfb-run)')
+    if shutil.which('gtk-update-icon-cache') is None:
+        missing.append('gtk-update-icon-cache')
     if missing:
         raise RuntimeError('GTK symbolic check needs: ' + ', '.join(missing) +
                            '. Install these packages and rerun task verify.')
@@ -97,7 +99,22 @@ def check_semantic_source(path):
         raise AssertionError(f'{path}: fixed or invalid symbolic paint: {errors}')
 
 
-def gtk3(theme, test_cases, root):
+def check_size_roles(lookup, theme_root, label):
+    for context, name in (('devices', 'input-keyboard'), ('devices', 'audio-headset'),
+                          ('places', 'folder-home')):
+        for size in (16, 20, 22, 24, 32):
+            for scale in (1, 2, 3):
+                for symbolic in (False, True):
+                    icon = name + '-symbolic' if symbolic else name
+                    master_size = 24 if symbolic or size < 32 else 32
+                    expected = (theme_root / context / str(master_size) / f'{icon}.svg').resolve(strict=True)
+                    path, is_symbolic = lookup(icon, size, scale)
+                    if path != expected or is_symbolic != symbolic:
+                        raise AssertionError(f'{label} {icon} {size}px @{scale}x: '
+                                             f'expected {expected}, got {path} (symbolic={is_symbolic})')
+
+
+def gtk3(theme, test_cases, root, check_roles):
     import gi
     gi.require_version('Gtk', '3.0')
     gi.require_version('Gdk', '3.0')
@@ -105,6 +122,15 @@ def gtk3(theme, test_cases, root):
     icon_theme = Gtk.IconTheme.new()
     icon_theme.set_search_path([str(root)])
     icon_theme.set_custom_theme(theme)
+
+    def lookup(name, size, scale):
+        info = icon_theme.lookup_icon_for_scale(name, size, scale, Gtk.IconLookupFlags.FORCE_SIZE)
+        if info is None or not info.get_filename():
+            return None, False
+        return Path(info.get_filename()).resolve(), info.is_symbolic()
+
+    if check_roles:
+        check_size_roles(lookup, root / theme, f'GTK 3 {theme}')
     colors = [Gdk.RGBA() for _ in COLORS]
     for color, value in zip(colors, COLORS):
         color.parse(value)
@@ -130,7 +156,7 @@ def gtk3(theme, test_cases, root):
         check_color(rendered[0][0], rendered[1][0], label)
 
 
-def gtk4(theme, test_cases, root):
+def gtk4(theme, test_cases, root, check_roles):
     import gi
     gi.require_version('Gtk', '4.0')
     gi.require_version('Gdk', '4.0')
@@ -138,6 +164,16 @@ def gtk4(theme, test_cases, root):
     icon_theme = Gtk.IconTheme.new()
     icon_theme.set_search_path([str(root)])
     icon_theme.set_theme_name(theme)
+
+    def lookup(name, size, scale):
+        paintable = icon_theme.lookup_icon(name, None, size, scale, Gtk.TextDirection.NONE, 0)
+        file = paintable.get_file() if paintable else None
+        if file is None or not file.get_path():
+            return None, False
+        return Path(file.get_path()).resolve(), paintable.is_symbolic()
+
+    if check_roles:
+        check_size_roles(lookup, root / theme, f'GTK 4 {theme}')
     window = Gtk.Window()
     window.realize()
     renderer = Gsk.Renderer.new_for_surface(window.get_surface())
@@ -194,7 +230,7 @@ def main():
     if args.gtk:
         if not args.theme or not args.search_path:
             parser.error('--gtk requires --theme and --search-path')
-        (gtk3 if args.gtk == '3' else gtk4)(args.theme, test_cases, args.search_path)
+        (gtk3 if args.gtk == '3' else gtk4)(args.theme, test_cases, args.search_path, not args.only_name)
         print(f'GTK {args.gtk} {args.theme}: {len(test_cases)} symbolic lookups and two-color renders passed')
         return
     require_dependencies()
@@ -205,18 +241,25 @@ def main():
         icon_root = Path(temp) / 'icons'
         icon_root.mkdir()
         for theme in ('HoloNight', 'HoloNight-Dark'):
-            (icon_root / theme).symlink_to(args.themes_dir.resolve() / theme,
-                                           target_is_directory=True)
+            shutil.copytree(args.themes_dir / theme, icon_root / theme, symlinks=True,
+                            ignore=shutil.ignore_patterns('icon-theme.cache'))
         env = os.environ.copy()
         env['XDG_DATA_HOME'] = temp
-        for gtk in ('3', '4'):
-            for theme in ('HoloNight', 'HoloNight-Dark'):
-                command = ['xvfb-run', '-a', sys.executable, __file__, '--gtk', gtk,
-                           '--theme', theme, '--search-path', str(icon_root)]
-                if args.only_name:
-                    command += ['--only-name', args.only_name]
-                subprocess.run(command,
-                               check=True, env=env)
+        # Each fresh GTK process must resolve the same expected artwork in both states.
+        for cached in (False, True):
+            if cached:
+                for theme in ('HoloNight', 'HoloNight-Dark'):
+                    path = icon_root / theme
+                    subprocess.run(['gtk-update-icon-cache', '-q', '-t', '-f', str(path)], check=True)
+                    size = (path / 'icon-theme.cache').stat().st_size
+                    print(f'{theme} staged GTK cache: {size:,} bytes', flush=True)
+            for gtk in ('3', '4'):
+                for theme in ('HoloNight', 'HoloNight-Dark'):
+                    command = ['xvfb-run', '-a', sys.executable, __file__, '--gtk', gtk,
+                               '--theme', theme, '--search-path', str(icon_root)]
+                    if args.only_name:
+                        command += ['--only-name', args.only_name]
+                    subprocess.run(command, check=True, env=env)
 
 
 if __name__ == '__main__':

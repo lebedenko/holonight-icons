@@ -358,11 +358,19 @@ void masterLookupChecks(const QString& root, const QString& context) {
                                  .arg(master - 6)
                                  .toUtf8());
   }
+  const auto contextDir = base + '/' + theme + '/' + context + '/';
   for (int size : sizes) {
-    if (size != 24 && size != 32 && (context == "places" || size < 24)) {
-      require(QFile::link(QString::number(size < 24 ? 24 : 32),
-                          base + '/' + theme + '/' + context + '/' + QString::number(size)),
-              "Cannot create size fixture link");
+    if (context == "actions" && size > 32) {
+      continue;
+    }
+    const auto alias = contextDir + QString::number(size);
+    const auto master = QString::number(size < 32 ? 24 : 32);
+    if (size != 24 && size != 32) {
+      require(QFile::link(master, alias), "Cannot create size fixture link");
+    }
+    require(QFile::link(master, alias + "@2x"), "Cannot create 2x size fixture link");
+    if (context == "places" && size < 32) {
+      require(QFile::link(master, alias + "@3x"), "Cannot create 3x Places fixture link");
     }
   }
   auto index = read(root + "/HoloNight/index.theme");
