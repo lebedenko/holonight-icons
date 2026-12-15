@@ -39,6 +39,9 @@
     "apps/256/holonight-ai.svg": {
       "source_sha256": "7281d17be3f14fcb602cd92d6d19de7c6d5ea1dd0d2a338a1e61694b7f8a8cd1"
     },
+    "apps/256/holonight-color-picker.svg": {
+      "source_sha256": "a76559c07dbf2bd6da59f37fd298426697ed40bcd03bcb4558db917b86c55545"
+    },
     "apps/256/holonight-files.svg": {
       "source_sha256": "f63e40341716f6abf47f284d6faf9901ea2363d864bba898f57c45250a3dfe7a"
     },

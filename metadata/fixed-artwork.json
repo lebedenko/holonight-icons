@@ -3,6 +3,10 @@
     "scope": "asset",
     "rationale": "First-party full-color application artwork preserves authored gradients and colors."
   },
+  "apps/256/holonight-color-picker.svg": {
+    "scope": "asset",
+    "rationale": "First-party full-color application artwork preserves authored gradients and colors."
+  },
   "apps/256/holonight-files.svg": {
     "scope": "asset",
     "rationale": "First-party full-color application artwork preserves authored gradients and colors."
