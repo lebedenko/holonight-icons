@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+ .ColorScheme-Text { color:#e7edf5; }
+ .ColorScheme-Background { color:#0c1118; }
+ .ColorScheme-Highlight { color:#5ea2ff; }
+ .ColorScheme-HighlightedText { color:#081018; }
+ .ColorScheme-PositiveText { color:#79d97f; }
+ .ColorScheme-NeutralText { color:#f2c46b; }
+ .ColorScheme-NegativeText { color:#ff718c; }
+ .ColorScheme-Accent { color:#5ea2ff; }
+</style>
+  </defs>
+  <g class="ColorScheme-NeutralText" fill="currentColor">
+    <rect x="9.3" y="2" width="5.4" height="2" rx=".8"/>
+  </g>
+  <g class="ColorScheme-NeutralText" fill="currentColor">
+    <path d="M7.9492,5C6.5512,5 5.4004,6.1528 5.4004,7.5508V19.4492C5.4004,20.8472 6.5512,22 7.9492,22 h 8.1016c1.398,0 2.5488,-1.1528 2.5488,-2.5508V7.5508C18.5996,6.1528 17.4488,5 16.0508,5Zm0,1.6992 h 8.1016c0.4856,0 0.8496,0.366 0.8496,0.8516V19.4492c0,0.4856 -0.364,0.8516 -0.8496,0.8516H7.9492c-0.4856,0 -0.8496,-0.366 -0.8496,-0.8516V7.5508c0,-0.4856 0.364,-0.8516 0.8496,-0.8516 z"/>
+  </g>
+  <g class="ColorScheme-NeutralText" fill="currentColor">
+    <rect x="8.5" y="16.65" width="7" height="2.1" rx=".6"/>
+  </g>
+</svg>

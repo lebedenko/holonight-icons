@@ -8,10 +8,54 @@
     "dialog-warning",
     "dialog-question",
     "dialog-positive",
+    "audio-volume-high",
     "audio-volume-low",
     "audio-volume-medium",
-    "audio-volume-high",
-    "audio-volume-muted"
+    "audio-volume-muted",
+    "audio-volume-muted-symbolic",
+    "battery-0",
+    "battery-0-symbolic",
+    "battery-10",
+    "battery-10-symbolic",
+    "battery-100",
+    "battery-20",
+    "battery-20-symbolic",
+    "battery-30",
+    "battery-30-symbolic",
+    "battery-40",
+    "battery-50",
+    "battery-60",
+    "battery-70",
+    "battery-80",
+    "battery-90",
+    "battery-charging",
+    "battery-charging-symbolic",
+    "bluetooth-connected",
+    "bluetooth-connected-symbolic",
+    "bluetooth-disabled",
+    "bluetooth-enabled",
+    "network-wired-captive-portal",
+    "network-wired-captive-portal-symbolic",
+    "network-wired-connected",
+    "network-wired-connecting",
+    "network-wired-connecting-symbolic",
+    "network-wired-disabled",
+    "network-wired-disconnected",
+    "network-wired-disconnected-symbolic",
+    "network-wired-error",
+    "network-wired-error-symbolic",
+    "network-wired-limited",
+    "network-wired-limited-symbolic",
+    "network-wireless-disabled",
+    "network-wireless-disconnected",
+    "network-wireless-disconnected-symbolic",
+    "network-wireless-excellent",
+    "network-wireless-good",
+    "network-wireless-very-weak",
+    "network-wireless-weak",
+    "notifications-normal",
+    "notifications-unread",
+    "notifications-unread-symbolic"
   ],
   "lookup_aliases": {
     "status/24/dialog-information-symbolic.svg": "dialog-information.svg",
@@ -22,11 +66,79 @@
     "status/24/audio-volume-low-symbolic.svg": "audio-volume-low.svg",
     "status/24/audio-volume-medium-symbolic.svg": "audio-volume-medium.svg",
     "status/24/audio-volume-high-symbolic.svg": "audio-volume-high.svg",
-    "status/24/audio-volume-muted-symbolic.svg": "audio-volume-muted.svg"
+    "status/24/battery-100-symbolic.svg": "battery-100.svg",
+    "status/24/battery-40-symbolic.svg": "battery-40.svg",
+    "status/24/battery-50-symbolic.svg": "battery-50.svg",
+    "status/24/battery-60-symbolic.svg": "battery-60.svg",
+    "status/24/battery-70-symbolic.svg": "battery-70.svg",
+    "status/24/battery-80-symbolic.svg": "battery-80.svg",
+    "status/24/battery-90-symbolic.svg": "battery-90.svg",
+    "status/24/bluetooth-disabled-symbolic.svg": "bluetooth-disabled.svg",
+    "status/24/bluetooth-enabled-symbolic.svg": "bluetooth-enabled.svg",
+    "status/24/network-wired-connected-symbolic.svg": "network-wired-connected.svg",
+    "status/24/network-wired-disabled-symbolic.svg": "network-wired-disabled.svg",
+    "status/24/network-wireless-disabled-symbolic.svg": "network-wireless-disabled.svg",
+    "status/24/network-wireless-excellent-symbolic.svg": "network-wireless-excellent.svg",
+    "status/24/network-wireless-good-symbolic.svg": "network-wireless-good.svg",
+    "status/24/network-wireless-very-weak-symbolic.svg": "network-wireless-very-weak.svg",
+    "status/24/network-wireless-weak-symbolic.svg": "network-wireless-weak.svg",
+    "status/24/notifications-normal-symbolic.svg": "notifications-normal.svg"
   },
   "power_profiles": [
     "power-profile-balanced",
     "power-profile-performance",
     "power-profile-power-saver"
-  ]
+  ],
+  "roles": {
+    "audio-volume-muted": [
+      "NegativeText",
+      "Text"
+    ],
+    "battery-0": [
+      "NegativeText"
+    ],
+    "battery-10": [
+      "NegativeText"
+    ],
+    "battery-20": [
+      "NeutralText"
+    ],
+    "battery-30": [
+      "NeutralText"
+    ],
+    "battery-charging": [
+      "PositiveText"
+    ],
+    "bluetooth-connected": [
+      "Accent"
+    ],
+    "network-wired-captive-portal": [
+      "NeutralText",
+      "Text"
+    ],
+    "network-wired-connecting": [
+      "Accent",
+      "Text"
+    ],
+    "network-wired-disconnected": [
+      "NegativeText",
+      "Text"
+    ],
+    "network-wired-error": [
+      "NegativeText",
+      "Text"
+    ],
+    "network-wired-limited": [
+      "NeutralText",
+      "Text"
+    ],
+    "network-wireless-disconnected": [
+      "NegativeText",
+      "Text"
+    ],
+    "notifications-unread": [
+      "Accent",
+      "Text"
+    ]
+  }
 }

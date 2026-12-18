@@ -183,5 +183,6 @@ name. All remain monochrome
 and accept consumer foreground/accent colors. See the
 [notification artwork specification](docs/notification-design.md) for size behavior.
 
-Both variants ship monochrome low, medium, high and muted volume icons with
-`-symbolic` aliases. See the [volume artwork specification](docs/audio-volume-design.md).
+Both variants ship 34 [panel Status icons](docs/status-design.md) for volume,
+Wi-Fi, Ethernet, Bluetooth, battery and notifications. Regular names use semantic
+state colors. Every name has a monochrome `-symbolic` counterpart.

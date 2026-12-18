@@ -4,15 +4,17 @@
  .ColorScheme-Text { color:#e7edf5; }
  .ColorScheme-Background { color:#0c1118; }
  .ColorScheme-Highlight { color:#5ea2ff; }
- .ColorScheme-Accent { color:#5ea2ff; }
  .ColorScheme-HighlightedText { color:#081018; }
  .ColorScheme-PositiveText { color:#79d97f; }
  .ColorScheme-NeutralText { color:#f2c46b; }
  .ColorScheme-NegativeText { color:#ff718c; }
+ .ColorScheme-Accent { color:#5ea2ff; }
 </style>
   </defs>
   <g class="ColorScheme-Text" fill="currentColor">
-    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.1 9.5H6.1L10.5 5.7V18.3L6.1 14.5H3.1Z"/>
-    <path d="M16.1 8.9 18 10.8 19.9 8.9 A.85 .85 0 0 1 21.1 10.1 L19.2 12 21.1 13.9 A.85 .85 0 0 1 19.9 15.1 L18 13.2 16.1 15.1 A.85 .85 0 0 1 14.9 13.9 L16.8 12 14.9 10.1 A.85 .85 0 0 1 16.1 8.9Z"/>
+    <path d="M10.5215,3.5137A0.8501,0.8501 0 0 0 9.5918,3.707L5.6426,7.75H3A0.8501,0.8501 0 0 0 2.1504,8.5996V15.4004A0.8501,0.8501 0 0 0 3,16.25 h 2.6426l3.9492,4.043a0.8501,0.8501 0 0 0 1.459,-0.5938V4.3008A0.8501,0.8501 0 0 0 10.5215,3.5137ZM9.3496,6.3867V17.6133L6.6074,14.8066A0.8501,0.8501 0 0 0 6,14.5508H3.8496V9.4492H6A0.8501,0.8501 0 0 0 6.6074,9.1934 Z"/>
+  </g>
+  <g class="ColorScheme-NegativeText" fill="currentColor">
+    <path d="m14.0996,8.498a0.85,0.85 0 0 0 0,1.2031L16.3984,12 14.0996,14.2988a0.85,0.85 0 0 0 0,1.2031 0.85,0.85 0 0 0 1.2012,0l2.2988,-2.2988 2.2988,2.2988a0.85,0.85 0 0 0 1.2031,0 0.85,0.85 0 0 0 0,-1.2031L18.8027,12 21.1016,9.7012a0.85,0.85 0 0 0 0,-1.2031 0.85,0.85 0 0 0 -1.2031,0L17.5996,10.7969 15.3008,8.498a0.85,0.85 0 0 0 -1.2012,0 z"/>
   </g>
 </svg>

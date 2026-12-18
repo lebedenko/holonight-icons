@@ -29,7 +29,7 @@ def declarations(text):
     return result
 
 
-def validate_svg(path, exemption=None, native=None):
+def validate_svg(path, exemption=None, native=None, used_roles=None):
     errors = []
     try:
         root = ET.fromstring(path.read_text())
@@ -102,6 +102,8 @@ def validate_svg(path, exemption=None, native=None):
                 if value == 'currentColor':
                     if not role or 'color' in values:
                         errors.append('currentColor without effective semantic role')
+                    if role and used_roles is not None:
+                        used_roles.add(role.removeprefix('ColorScheme-'))
                     semantic_paints += 1
                 elif (paint != 'stop-color' and re.fullmatch(r'url\(#[\w-]+\)', value)
                       and any(e.get('id') == value[5:-1] and local(e.tag) in {'linearGradient','radialGradient'} for e in root.iter())):
@@ -246,24 +248,39 @@ def validate_actions(tree, scaled=()):
 
 
 def validate_status(tree):
-    """Validate the declared monochrome Status masters and aliases."""
+    """Validate the declared Status masters and aliases."""
     errors = []
     for size in STATUS['authored_sizes']:
+        masters = {}
         for name in STATUS['proof_names']:
             path = tree / f'status/{size}/{name}.svg'
             if not path.is_file() or path.is_symlink():
                 errors.append(f'{path}: missing real Status master')
                 continue
-            problems = validate_svg(path, native=size)
+            roles = set()
+            problems = validate_svg(path, native=size, used_roles=roles)
             errors.extend(f'{path}: {error}' for error in problems)
             if not problems:
                 svg = ET.fromstring(path.read_text())
                 if svg.get('viewBox') != f'0 0 {size} {size}':
                     errors.append(f'{path}: Status canvas must be square at origin')
-                if any(local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} or
-                       (e.get('class') is not None and e.get('class') != 'ColorScheme-Text')
-                       for e in svg.iter()):
-                    errors.append(f'{path}: Status artwork must be monochrome Text')
+                if any(local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} for e in svg.iter()):
+                    errors.append(f'{path}: Status gradients are forbidden')
+                expected = set(STATUS['roles'].get(name, ['Text']))
+                if roles != expected:
+                    reason = 'must be monochrome Text' if expected == {'Text'} else f'expected roles {sorted(expected)}'
+                    errors.append(f'{path}: Status artwork {reason}')
+                masters[name] = svg
+        for name in STATUS['roles']:
+            symbolic = f'{name}-symbolic'
+            if name not in masters or symbolic not in masters:
+                continue  # Invalid or missing masters are reported above.
+            for element in masters[name].iter():
+                if 'class' in element.attrib:
+                    element.set('class', 'ColorScheme-Text')
+            if ET.tostring(masters[name]) != ET.tostring(masters[symbolic]):
+                path = tree / f'status/{size}/{symbolic}.svg'
+                errors.append(f'{path}: divergent symbolic artwork')
     for rel, target in STATUS['lookup_aliases'].items():
         path = tree / rel
         if not path.is_symlink() or str(path.readlink()) != target or not path.is_file():

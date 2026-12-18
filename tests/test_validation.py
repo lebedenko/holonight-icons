@@ -48,6 +48,35 @@ class SvgTests(unittest.TestCase):
                     alias.symlink_to(master.name)
                     self.assertEqual(validate_status(tree), [])
 
+    def test_status_symbolic_pairs(self):
+        masters = set(STATUS['proof_names'])
+        self.assertEqual({name + '-symbolic' for name in STATUS['roles']},
+                         {name for name in masters if name.endswith('-symbolic')})
+        for name in masters:
+            if not name.endswith('-symbolic') and name not in STATUS['roles']:
+                self.assertEqual(STATUS['lookup_aliases'][f'status/24/{name}-symbolic.svg'], f'{name}.svg')
+
+    def test_status_badge_and_symbolic_geometry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            folder = tree / 'status/24'
+            shutil.copytree(SOURCE / 'status/24', folder, symlinks=True)
+            master = folder / 'network-wireless-disconnected.svg'
+            original = master.read_text()
+            for role in ('Accent', 'Text'):
+                master.write_text(original.replace('NegativeText"', role + '"'))
+                self.assertTrue(any('expected roles' in error for error in validate_status(tree)))
+            master.write_text(original.replace('</defs>', '<linearGradient id="paint"/></defs>'))
+            self.assertIn(f'{master}: Status gradients are forbidden', validate_status(tree))
+            master.write_text(original)
+            symbolic = folder / 'network-wireless-disconnected-symbolic.svg'
+            symbolic.write_text(symbolic.read_text().replace('opacity="0.48"', 'opacity="1"'))
+            self.assertIn(f'{symbolic}: divergent symbolic artwork', validate_status(tree))
+            symbolic.unlink()
+            self.assertIn(f'{symbolic}: missing real Status master', validate_status(tree))
+            symbolic.symlink_to(master.name)
+            self.assertIn(f'{symbolic}: missing real Status master', validate_status(tree))
+
     def test_accent_fill_and_stroke_contract(self):
         original = (ROOT / 'tests/fixtures/accent.svg').read_text()
         with tempfile.TemporaryDirectory() as tmp:

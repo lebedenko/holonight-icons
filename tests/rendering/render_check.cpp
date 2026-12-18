@@ -711,6 +711,24 @@ void placesShadingChecks(const QString& root) {
   }
 }
 
+void checkStatusRoles(const QByteArray& svg, const QString& name, const QJsonArray& roles) {
+  const auto palette = colors(Qt::black);
+  const auto before = IconRenderer::renderSvg(svg, {48, 48}, palette);
+  const QMap<QString, QColor IconSemanticColors::*> fields{
+      {"Text", &IconSemanticColors::text},
+      {"Accent", &IconSemanticColors::accent},
+      {"NegativeText", &IconSemanticColors::negative},
+      {"NeutralText", &IconSemanticColors::neutral},
+      {"PositiveText", &IconSemanticColors::positive},
+  };
+  for (auto field = fields.begin(); field != fields.end(); ++field) {
+    auto changed = palette;
+    changed.*field.value() = Qt::cyan;
+    const auto after = IconRenderer::renderSvg(svg, {48, 48}, changed);
+    require((before != after) == roles.contains(field.key()), "Unexpected role response: " + name + " " + field.key());
+  }
+}
+
 // Exhaustive test/preview matrix; keep the original case ordering and assertions together.
 // NOLINTNEXTLINE(readability-function-cognitive-complexity)
 void checks(const QString& root) {
@@ -756,6 +774,8 @@ void checks(const QString& root) {
     frozen.insert(entry.toObject()["output"].toString());
   }
   QIcon::setThemeSearchPaths({root});
+  const auto statusRoles =
+      QJsonDocument::fromJson(read(root + "/../metadata/status.json")).object()["roles"].toObject();
   int checked = 0;
   for (const QString theme : {"HoloNight", "HoloNight-Dark"}) {
     QIcon::setThemeName(theme);
@@ -768,6 +788,11 @@ void checks(const QString& root) {
       const auto rel = QDir(root + '/' + theme).relativeFilePath(path);
       const bool fixed = frozen.contains(rel) || exemptions[rel].toObject()["scope"].toString() == "asset";
       const auto svg = read(path);
+      const auto roles =
+          rel.startsWith("status/24/") ? statusRoles[QFileInfo(path).baseName()].toArray() : QJsonArray{};
+      if (!roles.isEmpty()) {
+        checkStatusRoles(svg, rel, roles);
+      }
       for (int scale : {1, 2}) {
         for (int logical : {16, 22, 24, 32, 48, 64}) {
           const int size = logical * scale;
@@ -780,6 +805,8 @@ void checks(const QString& root) {
           if (fixed) {
             require(light == dark && light == selected && light == disabled && light == plain(svg, size),
                     "Fixed colors changed: " + rel);
+          } else if (!roles.isEmpty() && !roles.contains("Text")) {
+            require(light == dark && light == selected && light == disabled, "Text changed Status artwork: " + rel);
           } else if (rel == "places/32/folder.svg") {
             // This master has only Accent material; Text changes leave it intact.
             require(light == dark && light == selected && light == disabled, "Text changed the plain folder material");

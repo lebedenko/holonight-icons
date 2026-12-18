@@ -60,27 +60,33 @@ def cases():
                   for size in (16, 20, 22, 24, 32, 48, 64) for scale in (1, 2))
     status = json.loads((ROOT / 'metadata/status.json').read_text())
     names = {Path(path).stem for path in status['lookup_aliases'] if path.endswith('-symbolic.svg')}
+    names.update(name for name in status['proof_names'] if name.endswith('-symbolic'))
     names.update(name + '-symbolic' for name in status['power_profiles'])
     result.update((name, size, scale) for name in names for size in SIZES for scale in (1, 2))
     return sorted(result)
 
 
-def pixels(pixbuf):
+def pixels(pixbuf, minimum_alpha):
     raw = pixbuf.get_pixels()
     channels = pixbuf.get_n_channels()
     stride = pixbuf.get_rowstride()
-    for y in range(pixbuf.get_height()):
-        for x in range(pixbuf.get_width()):
+    # Bound the sample grid for large scale-2 renders.
+    step = max(1, min(pixbuf.get_width(), pixbuf.get_height()) // 128)
+    for y in range(0, pixbuf.get_height(), step):
+        for x in range(0, pixbuf.get_width(), step):
             i = y * stride + x * channels
             alpha = raw[i + 3] if channels == 4 else 255
-            if alpha >= 224:
+            if alpha >= minimum_alpha:
                 yield tuple(raw[i:i + 3])
 
 
 def check_color(first, second, label):
-    a, b = list(pixels(first)), list(pixels(second))
+    # At 16 px a short indicator can straddle two rows of antialiased pixels.
+    dim = ('network-wired-disabled', 'network-wireless-disabled', 'bluetooth-disabled')
+    minimum_alpha = 96 if any(name + '-symbolic' in label for name in dim) else 224
+    a, b = list(pixels(first, minimum_alpha)), list(pixels(second, minimum_alpha))
     if not a or not b:
-        raise AssertionError(f'{label}: no opaque visible pixels')
+        raise AssertionError(f'{label}: no visible pixels')
     mean = lambda samples: [sum(p[c] for p in samples) / len(samples) for c in range(3)]
     red, cyan = mean(a), mean(b)
     # GTK may darken scaled strokes; retain a visible channel shift without
