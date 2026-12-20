@@ -74,6 +74,8 @@
     "status/24/battery-80-symbolic.svg": "battery-80.svg",
     "status/24/battery-90-symbolic.svg": "battery-90.svg",
     "status/24/bluetooth-disabled-symbolic.svg": "bluetooth-disabled.svg",
+    "status/24/bluetooth.svg": "bluetooth-enabled.svg",
+    "status/24/bluetooth-symbolic.svg": "bluetooth-enabled.svg",
     "status/24/bluetooth-enabled-symbolic.svg": "bluetooth-enabled.svg",
     "status/24/network-wired-connected-symbolic.svg": "network-wired-connected.svg",
     "status/24/network-wired-disabled-symbolic.svg": "network-wired-disabled.svg",

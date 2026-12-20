@@ -49,6 +49,10 @@ class SvgTests(unittest.TestCase):
                     self.assertEqual(validate_status(tree), [])
 
     def test_status_symbolic_pairs(self):
+        for name in ("bluetooth", "bluetooth-symbolic"):
+            path = f"status/24/{name}.svg"
+            self.assertEqual(STATUS["lookup_aliases"][path], "bluetooth-enabled.svg")
+            self.assertEqual((SOURCE / path).readlink(), Path("bluetooth-enabled.svg"))
         masters = set(STATUS['proof_names'])
         self.assertEqual({name + '-symbolic' for name in STATUS['roles']},
                          {name for name in masters if name.endswith('-symbolic')})
