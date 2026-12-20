@@ -27,7 +27,8 @@ class SvgTests(unittest.TestCase):
             shutil.copytree(SOURCE, tree, symlinks=True)
             self.assertEqual(validate_status(tree), [])
             for name, other in (('dialog-information', 'dialog-error'),
-                                ('audio-volume-low', 'audio-volume-medium')):
+                                ('audio-volume-low', 'audio-volume-medium'),
+                                ('bluetooth-connected', 'bluetooth-enabled')):
                 with self.subTest(name=name):
                     master = tree / 'status/24' / f'{name}.svg'
                     original = master.read_text()

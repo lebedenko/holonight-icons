@@ -11,7 +11,7 @@ consumer foreground. Each name is a filename stem under `icons/status/24/`.
 | Wi-Fi unavailable | `network-wireless-disconnected`, `network-wireless-disabled` | Dim arcs above a NegativeText cross or a solid Text dash |
 | Ethernet | `network-wired-connected`, `network-wired-connecting`, `network-wired-disconnected`, `network-wired-disabled` | Plug alone, Accent dots, NegativeText cross or Text dash |
 | Ethernet issues | `network-wired-limited`, `network-wired-captive-portal`, `network-wired-error` | NeutralText exclamation or question mark, or NegativeText barred circle |
-| Bluetooth | `bluetooth` and `bluetooth-symbolic` alias `bluetooth-enabled`, `bluetooth-connected`, `bluetooth-disabled` | Plain glyph, Accent glyph with paired dots or dim glyph with dash |
+| Bluetooth | `bluetooth` and `bluetooth-symbolic` alias `bluetooth-enabled`, `bluetooth-connected`, `bluetooth-disabled` | Text glyph, Text glyph with paired dots or dim glyph with dash |
 | Battery | `battery-0`, `battery-10`, `battery-20`, `battery-30`, `battery-40`, `battery-50`, `battery-60`, `battery-70`, `battery-80`, `battery-90`, `battery-100` | Vertical fill in ten percentage point steps. The whole battery uses NegativeText through 10%, NeutralText at 20–30% and Text above 30%. |
 | Charging | `battery-charging` | PositiveText battery with bolt |
 | Notifications | `notifications-normal`, `notifications-unread` | Bell alone or with Accent dot in a transparent gap |

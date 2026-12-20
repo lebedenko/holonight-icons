@@ -31,7 +31,6 @@
     "battery-charging",
     "battery-charging-symbolic",
     "bluetooth-connected",
-    "bluetooth-connected-symbolic",
     "bluetooth-disabled",
     "bluetooth-enabled",
     "network-wired-captive-portal",
@@ -73,6 +72,7 @@
     "status/24/battery-70-symbolic.svg": "battery-70.svg",
     "status/24/battery-80-symbolic.svg": "battery-80.svg",
     "status/24/battery-90-symbolic.svg": "battery-90.svg",
+    "status/24/bluetooth-connected-symbolic.svg": "bluetooth-connected.svg",
     "status/24/bluetooth-disabled-symbolic.svg": "bluetooth-disabled.svg",
     "status/24/bluetooth.svg": "bluetooth-enabled.svg",
     "status/24/bluetooth-symbolic.svg": "bluetooth-enabled.svg",
@@ -110,9 +110,6 @@
     ],
     "battery-charging": [
       "PositiveText"
-    ],
-    "bluetooth-connected": [
-      "Accent"
     ],
     "network-wired-captive-portal": [
       "NeutralText",
