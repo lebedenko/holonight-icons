@@ -1,12 +1,14 @@
 # Devices: nine glyph families
 
-The supplied `device-icons-moc.png` defines the silhouettes. These icons omit
-its folder bodies and use only the hard disk platter and connector, SSD badge,
-USB stick with two connector contacts, notched SD card, and optical disc. The sixth family, `input-mouse`, preserves the supplied
+The hard disk has a circular platter with the actuator centered in a 90° gap.
+The rounded SSD enclosure uses a connector-free label for both SATA and M.2 drives.
+The USB stick has two connector contacts, the SD card has a clipped corner and
+three exposed pins, and the optical disc has two opposing reflection arcs.
+The sixth family, `input-mouse`, preserves the supplied
 24 px rounded mouse outline and wheel mark without extra buttons or badges. The 24 px regular
 master uses a crisp monochrome semantic stroke. The colorful 32 px master uses
-Home's cyan → blue → violet accent gradient and a faint stroke glow. SSD and SD
-labels are paths.
+Home's cyan → blue → violet accent gradient and a faint stroke glow. The SSD
+letters are vector paths.
 
 Keyboard, headphones and headset bring the set to nine families. The keyboard
 keeps its 18×12 rounded frame with eight 1.5×1.5 keys and a separated spacebar.
