@@ -183,6 +183,6 @@ name. All remain monochrome
 and accept consumer foreground/accent colors. See the
 [notification artwork specification](docs/notification-design.md) for size behavior.
 
-Both variants ship 34 [panel Status icons](docs/status-design.md) for volume,
-Wi-Fi, Ethernet, Bluetooth, battery and notifications. Regular names use semantic
+Both variants ship 35 [panel Status icons](docs/status-design.md) for volume,
+Wi-Fi, Ethernet, Bluetooth, removable devices, battery and notifications. Regular names use semantic
 state colors. Every name has a monochrome `-symbolic` counterpart.

@@ -28,7 +28,8 @@ class SvgTests(unittest.TestCase):
             self.assertEqual(validate_status(tree), [])
             for name, other in (('dialog-information', 'dialog-error'),
                                 ('audio-volume-low', 'audio-volume-medium'),
-                                ('bluetooth-connected', 'bluetooth-enabled')):
+                                ('bluetooth-connected', 'bluetooth-enabled'),
+                                ('removable-devices', 'notifications-normal')):
                 with self.subTest(name=name):
                     master = tree / 'status/24' / f'{name}.svg'
                     original = master.read_text()

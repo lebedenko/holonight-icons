@@ -2,7 +2,7 @@
 
 The supplied `device-icons-moc.png` defines the silhouettes. These icons omit
 its folder bodies and use only the hard disk platter and connector, SSD badge,
-USB stick and trident, notched SD card, and optical disc. The sixth family, `input-mouse`, preserves the supplied
+USB stick with two connector contacts, notched SD card, and optical disc. The sixth family, `input-mouse`, preserves the supplied
 24 px rounded mouse outline and wheel mark without extra buttons or badges. The 24 px regular
 master uses a crisp monochrome semantic stroke. The colorful 32 px master uses
 Home's cyan → blue → violet accent gradient and a faint stroke glow. SSD and SD

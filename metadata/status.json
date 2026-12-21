@@ -54,7 +54,8 @@
     "network-wireless-weak",
     "notifications-normal",
     "notifications-unread",
-    "notifications-unread-symbolic"
+    "notifications-unread-symbolic",
+    "removable-devices"
   ],
   "lookup_aliases": {
     "status/24/dialog-information-symbolic.svg": "dialog-information.svg",
@@ -84,7 +85,8 @@
     "status/24/network-wireless-good-symbolic.svg": "network-wireless-good.svg",
     "status/24/network-wireless-very-weak-symbolic.svg": "network-wireless-very-weak.svg",
     "status/24/network-wireless-weak-symbolic.svg": "network-wireless-weak.svg",
-    "status/24/notifications-normal-symbolic.svg": "notifications-normal.svg"
+    "status/24/notifications-normal-symbolic.svg": "notifications-normal.svg",
+    "status/24/removable-devices-symbolic.svg": "removable-devices.svg"
   },
   "power_profiles": [
     "power-profile-balanced",
