@@ -106,7 +106,7 @@ unrelated historical artwork remains deferred.
 ## Explicit token templates
 
 `metadata/templates.json` is the only authority for on-demand artwork recoloring;
-it lists nine colorful 32 px Devices glyph types. Places retains native semantic
+it lists colorful 32 px Devices glyph types. Places retains native semantic
 Accent/Text paint and an exact element exemption for fixed back/tab shading: one `back-shading` path
 duplicates the back silhouette immediately after the Accent back, using black at
 35% opacity. The front stays exact Accent; Text glyphs and open-folder paper

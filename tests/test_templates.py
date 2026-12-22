@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from templates import manifest, generate, default_output, resolve, validate_frozen
-from theme import PALETTES, BUILD, PLACES
+from theme import PALETTES, BUILD, PLACES, DEVICES
 from build import build
 from install import install
 from recolor import recolor_theme
@@ -39,7 +39,7 @@ class TemplateTests(unittest.TestCase):
             'dark': ['#e7edf5','#0c1118','#5ea2ff','#081018','#79d97f','#f2c46b','#ff718c', '#5ea2ff'],
         }
         from templates import RULE
-        self.assertEqual(len(manifest(ROOT)), 9)
+        self.assertEqual(len(manifest(ROOT)), len(DEVICES['proof_names']))
         for variant, tokens in expected.items():
             self.assertEqual(PALETTES['presets']['holonight-'+variant], tokens)
             self.assertEqual(list(PALETTES[variant].values()), semantic[variant])

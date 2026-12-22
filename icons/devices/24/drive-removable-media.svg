@@ -1,1 +1,15 @@
-drive-removable.svg
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><style id="current-color-scheme" type="text/css">
+ .ColorScheme-Text { color:#e7edf5; }
+ .ColorScheme-Background { color:#0c1118; }
+ .ColorScheme-Highlight { color:#5ea2ff; }
+ .ColorScheme-Accent { color:#5ea2ff; }
+ .ColorScheme-HighlightedText { color:#081018; }
+ .ColorScheme-PositiveText { color:#79d97f; }
+ .ColorScheme-NeutralText { color:#f2c46b; }
+ .ColorScheme-NegativeText { color:#ff718c; }
+</style>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" class="ColorScheme-Text" stroke="currentColor">
+    <path stroke-width="1.7" d="M3 14L5.8 6Q6.2 5 7.5 5H16.5Q17.8 5 18.2 6L21 14 M5 13H19Q21 13 21 15V17Q21 19 19 19H5Q3 19 3 17V15Q3 13 5 13Z M15.5 16H17.5"/>
+  </g>
+</svg>

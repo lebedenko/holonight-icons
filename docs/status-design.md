@@ -1,6 +1,6 @@
 # Panel Status artwork
 
-Both themes expose 35 regular names and their 35 monochrome counterparts.
+Both themes expose the same regular names and monochrome counterparts.
 Use the regular name for semantic color and append `-symbolic` for a single
 consumer foreground. Each name is a filename stem under `icons/status/24/`.
 
@@ -14,7 +14,7 @@ consumer foreground. Each name is a filename stem under `icons/status/24/`.
 | Bluetooth | `bluetooth` and `bluetooth-symbolic` alias `bluetooth-enabled`, `bluetooth-connected`, `bluetooth-disabled` | Text glyph, Text glyph with paired dots or dim glyph with dash |
 | Battery | `battery-0`, `battery-10`, `battery-20`, `battery-30`, `battery-40`, `battery-50`, `battery-60`, `battery-70`, `battery-80`, `battery-90`, `battery-100` | Vertical fill in ten percentage point steps. The whole battery uses NegativeText through 10%, NeutralText at 20–30% and Text above 30%. |
 | Charging | `battery-charging` | PositiveText battery with bolt |
-| Removable devices | `removable-devices` | USB trident in Text for the panel. Use `drive-removable` for the physical flash drive. |
+| Removable devices | `device-notifier-symbolic` (ordinary and both `removable-devices` names are direct aliases) | USB trident in Text for the panel. Use `drive-removable` for the physical flash drive. |
 | Notifications | `notifications-normal`, `notifications-unread` | Bell alone or with Accent dot in a transparent gap |
 
 Unmarked foregrounds use Text. Inactive segments retain 48% opacity.

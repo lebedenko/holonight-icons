@@ -29,7 +29,7 @@ class SvgTests(unittest.TestCase):
             for name, other in (('dialog-information', 'dialog-error'),
                                 ('audio-volume-low', 'audio-volume-medium'),
                                 ('bluetooth-connected', 'bluetooth-enabled'),
-                                ('removable-devices', 'notifications-normal')):
+                                ('device-notifier-symbolic', 'notifications-normal')):
                 with self.subTest(name=name):
                     master = tree / 'status/24' / f'{name}.svg'
                     original = master.read_text()
@@ -41,7 +41,7 @@ class SvgTests(unittest.TestCase):
                     master.write_text(original.replace('ColorScheme-Text"', 'ColorScheme-Accent"'))
                     self.assertIn(f'{master}: Status artwork must be monochrome Text', validate_status(tree))
                     master.write_text(original)
-                    alias = master.with_name(f'{name}-symbolic.svg')
+                    alias = next(tree / path for path, target in STATUS['lookup_aliases'].items() if target == master.name)
                     for target in ('missing.svg', f'{other}.svg'):
                         alias.unlink()
                         alias.symlink_to(target)
@@ -56,8 +56,10 @@ class SvgTests(unittest.TestCase):
             self.assertEqual(STATUS["lookup_aliases"][path], "bluetooth-enabled.svg")
             self.assertEqual((SOURCE / path).readlink(), Path("bluetooth-enabled.svg"))
         masters = set(STATUS['proof_names'])
+        for alias in ('device-notifier', 'removable-devices', 'removable-devices-symbolic'):
+            self.assertEqual(STATUS['lookup_aliases'][f'status/24/{alias}.svg'], 'device-notifier-symbolic.svg')
         self.assertEqual({name + '-symbolic' for name in STATUS['roles']},
-                         {name for name in masters if name.endswith('-symbolic')})
+                         {name for name in masters if name.endswith('-symbolic') and name.removesuffix('-symbolic') in masters})
         for name in masters:
             if not name.endswith('-symbolic') and name not in STATUS['roles']:
                 self.assertEqual(STATUS['lookup_aliases'][f'status/24/{name}-symbolic.svg'], f'{name}.svg')
@@ -257,7 +259,7 @@ class ThemeTests(unittest.TestCase):
                          {'24', '32', *DEVICES['directory_aliases']})
         for alias, target in DEVICES['directory_aliases'].items():
             self.assertEqual(str((tree/alias).readlink()), target)
-        self.assertEqual(len(DEVICES['proof_names']), 9)
+        self.assertEqual(set(DEVICES['proof_names']), {p.stem for p in (tree/'32').glob('*.svg') if not p.is_symlink()})
         for name in DEVICES['proof_names']:
             for size in (24,32):
                 self.assertTrue((tree/str(size)/f'{name}.svg').is_file())

@@ -1,4 +1,4 @@
-# Devices: nine glyph families
+# Devices and removable media
 
 The hard disk has a circular platter with the actuator centered in a 90° gap.
 The rounded SSD enclosure uses a connector-free label for both SATA and M.2 drives.
@@ -33,13 +33,13 @@ result in Dolphin.
 
 Every non-master size is a relative directory alias directly to its master.
 Symbolic names use ColorScheme-Text/currentColor. Consumer palettes provide
-selection and disabled states. `metadata/devices.json` declares the nine names,
+selection and disabled states. `metadata/devices.json` declares the canonical names,
 retained historical aliases, and explicit retirement of unrelated imported
 Devices names. `metadata/migration.json` stays unchanged.
 
-The nine colorful 32 px regular masters are token templates. Canonical SVGs use Dark defaults;
-the exporter freezes HoloNight light and HoloNight-Dark dark colors. The nine
-symbolic masters remain theme responsive. Retained historical names are
+The colorful 32 px regular masters are token templates. Canonical SVGs use Dark defaults;
+the exporter freezes HoloNight light and HoloNight-Dark dark colors. The
+symbolic masters remain theme responsive. Native enclosure and SD names and retained optical aliases are
 `drive-removable-media`, `media-flash-sd-mmc`, `media-optical-data` and
 `media-optical-mixed-cd`, including their explicit `-symbolic` spellings.
 
@@ -71,3 +71,11 @@ the silhouettes and follow the foreground. Ordinary small artwork retains the
 same default-foreground limitation documented for mouse on mismatched surfaces.
 The colorful audio glyphs share one diagonal gradient across their filled and
 outlined details, with glow confined to outlines.
+
+Use the horizontal enclosure and activity light for unknown drives. The two-contact
+USB plug belongs to `drive-removable-media-usb-pendrive`, the labeled solid-state
+drive to `drive-harddisk-solidstate`. Historical USB, SSD and SD names link directly
+to those masters or the clipped SD card. The chip with external pins represents
+generic flash including CompactFlash. Memory Stick is upright, SmartMedia has
+a wide contact panel, and floppy media show a shutter above the label. Disc media
+have a central hole and paired highlights. Keep the panel trident in Status.

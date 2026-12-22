@@ -12,8 +12,8 @@
       "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
     },
     {
-      "source": "icons/devices/32/drive-ssd.svg",
-      "output": "devices/32/drive-ssd.svg",
+      "source": "icons/devices/32/drive-harddisk-solidstate.svg",
+      "output": "devices/32/drive-harddisk-solidstate.svg",
       "classes": {
         "HoloNight-accentCyan": "accentCyan",
         "HoloNight-accentBlue": "accentBlue",
@@ -22,8 +22,8 @@
       "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
     },
     {
-      "source": "icons/devices/32/drive-removable.svg",
-      "output": "devices/32/drive-removable.svg",
+      "source": "icons/devices/32/drive-removable-media-usb-pendrive.svg",
+      "output": "devices/32/drive-removable-media-usb-pendrive.svg",
       "classes": {
         "HoloNight-accentCyan": "accentCyan",
         "HoloNight-accentBlue": "accentBlue",
@@ -32,8 +32,8 @@
       "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
     },
     {
-      "source": "icons/devices/32/media-sdcard.svg",
-      "output": "devices/32/media-sdcard.svg",
+      "source": "icons/devices/32/media-flash-sd-mmc.svg",
+      "output": "devices/32/media-flash-sd-mmc.svg",
       "classes": {
         "HoloNight-accentCyan": "accentCyan",
         "HoloNight-accentBlue": "accentBlue",
@@ -84,6 +84,66 @@
     {
       "source": "icons/devices/32/audio-headset.svg",
       "output": "devices/32/audio-headset.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/drive-removable-media.svg",
+      "output": "devices/32/drive-removable-media.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/media-flash.svg",
+      "output": "devices/32/media-flash.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/media-optical.svg",
+      "output": "devices/32/media-optical.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/media-floppy.svg",
+      "output": "devices/32/media-floppy.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/media-flash-memory-stick.svg",
+      "output": "devices/32/media-flash-memory-stick.svg",
+      "classes": {
+        "HoloNight-accentCyan": "accentCyan",
+        "HoloNight-accentBlue": "accentBlue",
+        "HoloNight-accentViolet": "accentViolet"
+      },
+      "rationale": "First-party glyph-only Devices master using Home accent gradient; 32 px has restrained glow."
+    },
+    {
+      "source": "icons/devices/32/media-flash-smart-media.svg",
+      "output": "devices/32/media-flash-smart-media.svg",
       "classes": {
         "HoloNight-accentCyan": "accentCyan",
         "HoloNight-accentBlue": "accentBlue",

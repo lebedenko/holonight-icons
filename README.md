@@ -119,7 +119,7 @@ Restored historical lookup names and deferred names are recorded explicitly in
 `metadata/places.json`; the migration inventory keeps its historical names with updated flat 24 px paths.
 Previews include both backgrounds, small sizes and enlarged gradient review.
 
-[Devices](docs/devices-design.md) provides nine glyph-only families with 24 px
+[Devices](docs/devices-design.md) provides glyph-only families with 24 px
 monochrome semantic regular and symbolic names, a 32 px colorful master, and declared size aliases.
 `metadata/devices.json` records retained historical aliases and retired imported
 names without changing the migration inventory.
@@ -137,7 +137,7 @@ the historical migration inventory remains unchanged.
 ### On-demand template recoloring
 
 `HoloNight` ships holonight-light; `HoloNight-Dark` ships holonight-dark.
-The nine colorful 32 px Devices types support on-demand token recoloring.
+The colorful 32 px Devices types support on-demand token recoloring.
 Places retains native KDE Accent/Text roles at 32 px; explicit token recoloring
 leaves Places unchanged.
 Presets are `holonight-light`, `holonight-dark`, `holonight-day` and `holonight-storm`.

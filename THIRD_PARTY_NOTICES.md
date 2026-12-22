@@ -43,6 +43,10 @@ artwork by Andrii L (2026), licensed GPL-3.0-or-later. They follow the supplied
 Devices mockup silhouettes, supplied mouse and audio silhouettes and refined keyboard spacing and Home accent gradient. Historical lookup aliases,
 generated exports and installed canonical templates carry the same attribution.
 
+The new enclosure and media glyphs and the Status device notifier share this
+attribution and license. The USB, SSD, SD and trident masters retain their
+original geometry under canonical names.
+
 Names and marks represented by provider, distribution, product and application
 icons belong to their respective owners. Their use identifies compatible software
 and does not imply sponsorship, endorsement or ownership of those trademarks.
