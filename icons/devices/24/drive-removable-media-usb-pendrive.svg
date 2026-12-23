@@ -10,6 +10,6 @@
 </style>
 
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" class="ColorScheme-Text" stroke="currentColor">
-    <path stroke-width="1.7" d="M8 9V3.5H16V9 M6.5 9H17.5V19Q17.5 21 15.5 21H8.5Q6.5 21 6.5 19Z M10.3 5.5v1 M13.7 5.5v1"/>
+    <path stroke-width="1.7" d="M7 10V3H17V10 M5 10H19V19Q19 21 17 21H7Q5 21 5 19Z M10.3 6.2v.6 M13.7 6.2v.6"/>
   </g>
 </svg>

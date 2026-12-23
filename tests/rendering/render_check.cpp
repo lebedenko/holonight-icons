@@ -884,6 +884,17 @@ void checks(const QString& root) {
         }
       }
     }
+    // A 24 px sidebar icon at 125% needs clear space between details and the frame.
+    const auto devicePath = root + '/' + theme + "/devices/24/";
+    const auto disk = plain(read(devicePath + "drive-harddisk.svg"), 30);
+    require(disk.pixelColor(20, 20).alpha() > 200 && disk.pixelColor(22, 20).alpha() < 32,
+            "HDD actuator must remain visible and clear of the right edge");
+    const auto usb = plain(read(devicePath + "drive-removable-media-usb-pendrive.svg"), 30);
+    for (int contact : {12, 17}) {
+      require(usb.pixelColor(contact, 8).alpha() > 200 && usb.pixelColor(contact, 5).alpha() < 32 &&
+                  usb.pixelColor(contact, 10).alpha() < 32,
+              "USB contacts must remain visible and separate from the plug outline");
+    }
     const auto devices = QJsonDocument::fromJson(read(root + "/../metadata/devices.json")).object();
     QMap<QString, QString> deviceNames;
     for (const auto value : devices["proof_names"].toArray()) {

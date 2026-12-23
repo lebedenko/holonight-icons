@@ -11,6 +11,6 @@
 
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" class="ColorScheme-Text" stroke="currentColor">
     <path stroke-width="1.7" d="M5.5 6H18.5Q21 6 21 8.5V15.5Q21 18 18.5 18H5.5Q3 18 3 15.5V8.5Q3 6 5.5 6Z"/>
-    <path stroke-width=".85" d="M8.8 9.5H6.2V12H8.8V14.5H6.2 M13.1 9.5H10.5V12H13.1V14.5H10.5 M14.8 9.5H15.8Q17.8 9.5 17.8 12T15.8 14.5H14.8Z"/>
+    <path stroke-width=".85" d="M8.5 9.5H6V12H8.5V14.5H6 M13 9.5H10.5V12H13V14.5H10.5 M15 9.5H16Q18 9.5 18 12T16 14.5H15Z"/>
   </g>
 </svg>
