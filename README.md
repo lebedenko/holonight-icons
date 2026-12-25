@@ -172,10 +172,11 @@ and recovery.json remain in the printed `.holonight-recolor-backup-*` directory
 under the user icon directory; the recorded output paths can be copied back to
 the recorded theme to restore it. Replacement/cache failures restore prior SVGs.
 
-Actions provide 53 designs and 78 aliases at 24 and 32 px. Page navigation,
-zoom and fitting, page layouts, split views and document management join
+Actions provide 73 designs and 98 aliases at 24 and 32 px. They cover
+directory views, filtering, selection, file operations, tabs and panes,
+page navigation, zoom and fitting, page layouts, document management,
 clipboard, history, editing, search and application controls. GTK symbolic
-names include `go-first-symbolic`, `zoom-fit-page-symbolic` and `document-print-preview-symbolic`.
+names include `view-list-icons-symbolic`, `tab-new-symbolic` and `zoom-fit-page-symbolic`.
 The highlight pencil uses Text with an Accent underline. For sizes and aliases,
 see the [Actions artwork and lookup contract](docs/actions-design.md).
 All 24 px families use an effective 1.7 px primary outline, preserving fine

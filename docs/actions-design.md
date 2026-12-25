@@ -49,7 +49,7 @@ HoloNight and HoloNight-Dark. [KDE password field](https://github.com/KDE/kiriga
 
 ## Everyday actions
 
-The full inventory has 53 designs and 78 aliases at each master size. Each ordinary
+The full inventory has 73 designs and 98 aliases at each master size. Each ordinary
 name below also has a `-symbolic` alias pointing to the same SVG in the same
 directory at both master sizes.
 
@@ -92,6 +92,36 @@ listed master in the same directory at 24 and 32 px.
 | `go-up-search`, `arrow-up` | `chevron-up` |
 | `go-down-search`, `arrow-down` | `chevron-down` |
 | `zoom` | `edit-find` |
+
+## File management and Dolphin
+
+Each master below has a direct `-symbolic` alias at both sizes. Closed Text
+outlines preserve the rounded strokes during GTK symbolic rendering. The
+broken eye distinguishes hidden files from password visibility. Group uses
+two stacked rows with dividers. The pane controls reuse the split viewport.
+
+| Group | Masters |
+| --- | --- |
+| Directory views | `view-list-icons`, `view-list-details`, `view-list-tree`, `view-preview`, `view-hidden` |
+| Filtering and selection | `view-filter`, `view-sort`, `view-group`, `edit-select-none`, `edit-select-invert` |
+| File operations | `folder-new`, `edit-rename`, `edit-duplicate`, `trash-empty`, `bookmark-new` |
+| Tabs and panes | `tab-new`, `tab-close`, `window-new`, `view-left-close`, `view-right-close` |
+
+Two local Dolphin runs used the generated dark theme, a private D-Bus
+session, Xvfb and disposable files. Filesystem traces showed the following
+exact matches before and after adding these actions.
+
+| Dolphin operation | Icon | Before | After |
+| --- | --- | --- | --- |
+| Startup in Icons view | `view-list-icons` | Papirus-Dark | HoloNight-Dark |
+| Compact view (Ctrl+2) | `view-list-details` | Papirus-Dark | HoloNight-Dark |
+| Details view (Ctrl+3) | `view-list-tree` | Papirus-Dark | HoloNight-Dark |
+| Split view (F3) | `view-right-close` | Papirus-Dark | HoloNight-Dark |
+
+Navigation, filtering, revealing hidden files and creating a tab produced
+no additional exact matches from this group. Cached lookups may leave no
+filesystem trace. The local KDE standard action inventory now resolves
+45 of 59 names directly, up from 41.
 
 ## Document toolbar
 

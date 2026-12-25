@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+ .ColorScheme-Text { color:#e7edf5; }
+ .ColorScheme-Background { color:#0c1118; }
+ .ColorScheme-Highlight { color:#5ea2ff; }
+ .ColorScheme-Accent { color:#5ea2ff; }
+ .ColorScheme-HighlightedText { color:#081018; }
+ .ColorScheme-PositiveText { color:#79d97f; }
+ .ColorScheme-NeutralText { color:#f2c46b; }
+ .ColorScheme-NegativeText { color:#ff718c; }
+</style>
+  </defs>
+  <g transform="scale(1.3333333333333333)">
+  <g class="ColorScheme-Text" fill="currentColor" stroke="none">
+    <path d="M4 4h4q1 0 1 1v4q0 1 -1 1h-4q-1 0 -1 -1v-4q0 -1 1 -1Z"/>
+    <path d="M4 14h4q1 0 1 1v4q0 1 -1 1h-4q-1 0 -1 -1v-4q0 -1 1 -1Z"/>
+    <path d="M 12,4.4003906 A 0.85000002,0.85000002 0 0 0 11.150391,5.25 0.85000002,0.85000002 0 0 0 12,6.0996094 h 9 A 0.85000002,0.85000002 0 0 0 21.849609,5.25 0.85000002,0.85000002 0 0 0 21,4.4003906 Z m 0,3.5 A 0.85000002,0.85000002 0 0 0 11.150391,8.75 0.85000002,0.85000002 0 0 0 12,9.5996094 h 6 A 0.85000002,0.85000002 0 0 0 18.849609,8.75 0.85000002,0.85000002 0 0 0 18,7.9003906 Z m 0,6.5000004 A 0.85000002,0.85000002 0 0 0 11.150391,15.25 0.85000002,0.85000002 0 0 0 12,16.099609 h 9 A 0.85000002,0.85000002 0 0 0 21.849609,15.25 0.85000002,0.85000002 0 0 0 21,14.400391 Z m 0,3.5 A 0.85000002,0.85000002 0 0 0 11.150391,18.75 0.85000002,0.85000002 0 0 0 12,19.599609 h 6 A 0.85000002,0.85000002 0 0 0 18.849609,18.75 0.85000002,0.85000002 0 0 0 18,17.900391 Z"/>
+  </g>
+  </g>
+</svg>

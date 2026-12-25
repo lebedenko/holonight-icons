@@ -590,6 +590,18 @@ class ActionsTests(unittest.TestCase):
             'arrow-left': 'chevron-left', 'arrow-right': 'chevron-right',
             'arrow-up': 'chevron-up', 'arrow-down': 'chevron-down', 'zoom': 'edit-find',
         }
+        self.check_action_outlines_and_aliases(masters, aliases)
+
+    def test_file_manager_action_outlines_and_direct_aliases(self):
+        masters = {
+            'view-list-icons', 'view-list-details', 'view-list-tree', 'view-preview', 'view-hidden',
+            'view-filter', 'view-sort', 'view-group', 'edit-select-none', 'edit-select-invert',
+            'folder-new', 'edit-rename', 'edit-duplicate', 'trash-empty', 'bookmark-new',
+            'tab-new', 'tab-close', 'window-new', 'view-left-close', 'view-right-close',
+        }
+        self.check_action_outlines_and_aliases(masters, {})
+
+    def check_action_outlines_and_aliases(self, masters, aliases):
         targets = {name: name for name in masters} | aliases
         links = aliases | {f'{name}-symbolic': target for name, target in targets.items()}
         self.assertLessEqual(set(targets.values()), set(ACTIONS['proof_names']))
