@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -573,6 +574,42 @@ class ActionsTests(unittest.TestCase):
                     self.assertEqual(alias.readlink(), Path(f'{name}.svg'))
                     self.assertEqual(ACTIONS['lookup_aliases'][str(alias.relative_to(tree))], f'{name}.svg')
 
+    def test_viewer_action_outlines_and_direct_aliases(self):
+        masters = {
+            'go-first', 'go-last', 'go-top', 'go-bottom', 'go-jump',
+            'zoom-original', 'zoom-fit-page', 'zoom-fit-width', 'zoom-fit-height', 'zoom-select',
+            'view-pages-single', 'view-pages-continuous', 'view-pages-overview',
+            'view-split-left-right', 'view-split-top-bottom',
+            'document-open-recent', 'document-print-preview', 'document-revert',
+            'document-properties', 'document-page-setup',
+        }
+        aliases = {
+            'go-first-view-page': 'go-first', 'go-last-view-page': 'go-last',
+            'go-previous-view-page': 'chevron-left', 'go-next-view-page': 'chevron-right',
+            'go-up-search': 'chevron-up', 'go-down-search': 'chevron-down',
+            'arrow-left': 'chevron-left', 'arrow-right': 'chevron-right',
+            'arrow-up': 'chevron-up', 'arrow-down': 'chevron-down', 'zoom': 'edit-find',
+        }
+        targets = {name: name for name in masters} | aliases
+        links = aliases | {f'{name}-symbolic': target for name, target in targets.items()}
+        self.assertLessEqual(set(targets.values()), set(ACTIONS['proof_names']))
+        for size in (24, 32):
+            for name, target in links.items():
+                self.assertEqual(ACTIONS['lookup_aliases'][f'actions/{size}/{name}.svg'], f'{target}.svg')
+            for tree in (SOURCE, *(BUILD/name for name in VARIANTS)):
+                directory = tree/'actions'/str(size)
+                for name in set(targets.values()):
+                    master = directory/f'{name}.svg'
+                    self.assertFalse(master.is_symlink(), master)
+                    # GTK 3 fills open paths during symbolic conversion.
+                    artwork = ET.parse(master)
+                    paths = artwork.findall('.//{*}path')
+                    self.assertTrue(paths, master)
+                    for path in paths:
+                        self.assertTrue(path.attrib['d'].rstrip().lower().endswith('z'), master)
+                for name, target in links.items():
+                    self.assertEqual((directory/f'{name}.svg').readlink(), Path(f'{target}.svg'))
+
     def test_highlight_requires_both_roles(self):
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
@@ -604,7 +641,7 @@ class ActionsTests(unittest.TestCase):
                                     'rectangle':('viewBox="0 0 24 24"','viewBox="0 0 20 24"'),
                                     'origin':('viewBox="0 0 24 24"','viewBox="1 0 24 24"'),
                                     'large-canvas':('viewBox="0 0 32 32"','viewBox="0 0 24 24"'),
-                                    'paint':('stroke:currentColor','stroke:#abcdef'),
+                                    'paint':('fill="currentColor"','fill="#abcdef"'),
                                     'role':('class="ColorScheme-Text"','class="ColorScheme-Highlight"'),
                                     'stylesheet':('current-color-scheme','missing-style')}
                     path.write_text(text.replace(*replacements[mutation]))

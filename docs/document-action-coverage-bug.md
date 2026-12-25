@@ -10,6 +10,26 @@ Print, Zoom In and Zoom Out also have `-symbolic` aliases. The Actions
 rendering test checks direct and inherited Qt lookup at 16, 20, 22, 24
 and 32 logical pixels and larger fallback sizes at 1× and 2×.
 
+Both generated themes provide 41 of the 59 distinct KDE standard action
+names in the saved audit, up from 26 before the
+[viewer actions](actions-design.md#document-navigation-and-viewer-actions)
+were added. This measures name coverage across applications.
+
+### Observed Okular requests
+
+A fresh offscreen Okular process opened the same two-page PDF using the
+generated HoloNight-Dark theme, a private D-Bus session and isolated KDE
+configuration and caches. The file trace showed five successful opens
+under `HoloNight-Dark/actions/22/`.
+
+| Files | Earlier source | Current source |
+| --- | --- | --- |
+| `zoom-in.svg`, `zoom-out.svg` | HoloNight-Dark | HoloNight-Dark |
+| `view-split-left-right.svg`, `arrow-up.svg`, `arrow-down.svg` | Papirus-Dark | HoloNight-Dark |
+
+Only these five native Actions files appeared during this startup and
+document-open trace. Other commands may request icons when invoked.
+
 ## Earlier platform and Okular observations
 
 Before the everyday actions were added, the platform theme trace confirmed
@@ -58,7 +78,8 @@ from PySide6.QtWidgets import QApplication
 app = QApplication([])
 print(QIcon.themeName(), QIcon.fallbackThemeName())
 for name in ("zoom-in", "zoom-out", "document-open", "view-pages-facing",
-             "edit-select-text", "draw-highlight", "document-print", "go-up"):
+             "edit-select-text", "draw-highlight", "document-print", "go-up",
+             "view-split-left-right", "arrow-up", "arrow-down"):
     print(name, QIcon.fromTheme(name).pixmap(22).isNull())
 PY
 cat "$trace_dir/actions.jsonl"

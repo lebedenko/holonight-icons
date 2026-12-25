@@ -12,6 +12,8 @@
 </style>
   </defs>
   <g transform="scale(1.3333333333333333)">
-  <path class="ColorScheme-Text" d="m7.541 21 8.918-9L7.54 3" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"/>
+  <g class="ColorScheme-Text" fill="currentColor" stroke="none">
+    <path d="M 7.5429687,2.1503906 A 0.85000002,0.85000002 0 0 0 6.9414062,2.3964844 0.85000002,0.85000002 0 0 0 6.9355469,3.5976563 L 15.261719,12 6.9375,20.402344 a 0.85000002,0.85000002 0 0 0 0.00586,1.201172 0.85000002,0.85000002 0 0 0 1.2011719,-0.0059 l 8.9179687,-9 a 0.85008502,0.85008502 0 0 0 0,-1.195312 L 8.1445313,2.4023438 A 0.85000002,0.85000002 0 0 0 7.5429687,2.1503906 Z"/>
+  </g>
   </g>
 </svg>

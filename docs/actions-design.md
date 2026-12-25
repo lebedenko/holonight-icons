@@ -14,8 +14,8 @@ exact sizes, including scale 2. Requests through 24 px select the 24 master;
 At both master sizes, go-up → chevron-up, go-down → chevron-down,
 go-next → chevron-right and go-previous → chevron-left are same-directory SVG
 symlinks. The four go-*-symbolic aliases target the same monochrome artwork for
-GTK recoloring. Original migrated navigation paths remain available. Endpoint
-navigation aliases are deferred until they have distinct artwork.
+GTK recoloring. The four chevrons use closed fills that preserve the original rounded
+strokes. This keeps GTK 3 from filling the open angle during symbolic conversion.
 
 Run `task verify` to check master canvases, semantic paints, aliases, exact
 metadata, Qt lookup in both variants and through inheritance, larger fallback,
@@ -49,7 +49,7 @@ HoloNight and HoloNight-Dark. [KDE password field](https://github.com/KDE/kiriga
 
 ## Everyday actions
 
-The 33 designs and 36 aliases provide 69 names at each size. Each ordinary
+The full inventory has 53 designs and 78 aliases at each master size. Each ordinary
 name below also has a `-symbolic` alias pointing to the same SVG in the same
 directory at both master sizes.
 
@@ -65,6 +65,33 @@ These 23 designs use filled Text outlines to preserve rounded strokes and
 open counters during GTK symbolic conversion. Undo and Redo mirror the same
 curve. Both search icons share the zoom lens geometry. New and Close
 share a folded page, with a plus or cross below the fold.
+
+## Document navigation and viewer actions
+
+The following 20 masters have matching `-symbolic` aliases. All use closed
+Text outlines. The endpoint stops distinguish First, Last, Top and Bottom
+from ordinary navigation. Continuous shows part of the next page, while
+split views divide one frame.
+
+| Group | Masters |
+| --- | --- |
+| Navigation | `go-first`, `go-last`, `go-top`, `go-bottom`, `go-jump` |
+| Zoom and fitting | `zoom-original`, `zoom-fit-page`, `zoom-fit-width`, `zoom-fit-height`, `zoom-select` |
+| Pages and split views | `view-pages-single`, `view-pages-continuous`, `view-pages-overview`, `view-split-left-right`, `view-split-top-bottom` |
+| Document management | `document-open-recent`, `document-print-preview`, `document-revert`, `document-properties`, `document-page-setup` |
+
+Each lookup below and its `-symbolic` counterpart link directly to the
+listed master in the same directory at 24 and 32 px.
+
+| Lookup names | Master |
+| --- | --- |
+| `go-first-view-page` | `go-first` |
+| `go-last-view-page` | `go-last` |
+| `go-previous-view-page`, `arrow-left` | `chevron-left` |
+| `go-next-view-page`, `arrow-right` | `chevron-right` |
+| `go-up-search`, `arrow-up` | `chevron-up` |
+| `go-down-search`, `arrow-down` | `chevron-down` |
+| `zoom` | `edit-find` |
 
 ## Document toolbar
 
