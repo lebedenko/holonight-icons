@@ -4,12 +4,17 @@ Resolved in the icon theme · 2026-12-25
 
 ## Current coverage
 
-Both HoloNight variants provide the six ordinary names below as native
-[Actions masters](actions-design.md#document-toolbar). Direct Qt lookup and
-lookup through a child theme select the expected artwork at 16, 20, 22, 24
-and 32 logical pixels at 1× and 2×. The platform theme trace confirmed exact
-matches for all six names and `go-up` in each variant. `document-print`
-continued to resolve through Papirus or Papirus-Dark.
+Both variants supply the six original toolbar names and `document-print`
+as native [Actions masters](actions-design.md#document-toolbar). Open,
+Print, Zoom In and Zoom Out also have `-symbolic` aliases. The Actions
+rendering test checks direct and inherited Qt lookup at 16, 20, 22, 24
+and 32 logical pixels and larger fallback sizes at 1× and 2×.
+
+## Earlier platform and Okular observations
+
+Before the everyday actions were added, the platform theme trace confirmed
+exact matches for all six original names and `go-up` in each variant.
+At that time `document-print` resolved through Papirus or Papirus-Dark.
 
 An offscreen Okular session opened a two-page PDF with the generated
 HoloNight-Dark theme selected in an isolated KDE configuration. The file
@@ -53,7 +58,7 @@ from PySide6.QtWidgets import QApplication
 app = QApplication([])
 print(QIcon.themeName(), QIcon.fallbackThemeName())
 for name in ("zoom-in", "zoom-out", "document-open", "view-pages-facing",
-             "edit-select-text", "draw-highlight", "go-up"):
+             "edit-select-text", "draw-highlight", "document-print", "go-up"):
     print(name, QIcon.fromTheme(name).pixmap(22).isNull())
 PY
 cat "$trace_dir/actions.jsonl"

@@ -47,12 +47,31 @@ All four symbolic names are relative same-directory aliases at both master sizes
 They use the same size lookup and semantic foreground as other Actions icons in
 HoloNight and HoloNight-Dark. [KDE password field](https://github.com/KDE/kirigami/blob/master/src/controls/PasswordField.qml), [GTK password entry](https://github.com/GNOME/gtk/blob/main/gtk/gtkpasswordentry.c).
 
+## Everyday actions
+
+The 33 designs and 36 aliases provide 69 names at each size. Each ordinary
+name below also has a `-symbolic` alias pointing to the same SVG in the same
+directory at both master sizes.
+
+| Group | Ordinary names |
+| --- | --- |
+| Clipboard and history | `edit-copy`, `edit-cut`, `edit-paste`, `edit-undo`, `edit-redo` |
+| Editing and search | `edit-delete`, `edit-clear`, `edit-select-all`, `edit-find`, `edit-find-replace` |
+| Documents | `document-new`, `document-save`, `document-save-as`, `document-print`, `document-close` |
+| Navigation and controls | `go-home`, `view-refresh`, `view-fullscreen`, `application-menu`, `configure` |
+| Document toolbar | `document-open`, `zoom-in`, `zoom-out` |
+
+These 23 designs use filled Text outlines to preserve rounded strokes and
+open counters during GTK symbolic conversion. Undo and Redo mirror the same
+curve. Both search icons share the zoom lens geometry. New and Close
+share a folded page, with a plus or cross below the fold.
+
 ## Document toolbar
 
-Both variants supply six ordinary action names. The 24 px masters use rounded
+Both variants supply these six toolbar designs. The 24 px masters use rounded
 1.7-unit strokes. The 32 px masters scale the same geometry and stroke by 4/3.
-The existing 16, 20 and 22 px links reuse the 24 px artwork. These actions add
-no symbolic aliases.
+The existing 16, 20 and 22 px links reuse the 24 px artwork. Facing pages,
+text selection and highlighting use ordinary names only.
 
 | Name | Artwork | Semantic roles |
 | --- | --- | --- |

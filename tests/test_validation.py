@@ -552,16 +552,26 @@ class ActionsTests(unittest.TestCase):
             (tree/'actions/48').symlink_to('32')
             self.assertTrue(alias_errors(tree))
 
-    def test_document_toolbar_actions(self):
-        required = {'zoom-in', 'zoom-out', 'document-open', 'view-pages-facing',
-                    'edit-select-text', 'draw-highlight'}
+    def test_everyday_action_masters_and_symbolic_aliases(self):
+        symbolic = {
+            'edit-copy', 'edit-cut', 'edit-paste', 'edit-undo', 'edit-redo',
+            'edit-delete', 'edit-clear', 'edit-select-all', 'edit-find', 'edit-find-replace',
+            'document-new', 'document-save', 'document-save-as', 'document-print', 'document-close',
+            'go-home', 'view-refresh', 'view-fullscreen', 'application-menu', 'configure',
+            'zoom-in', 'zoom-out', 'document-open',
+        }
+        required = symbolic | {'view-pages-facing', 'edit-select-text', 'draw-highlight'}
         self.assertLessEqual(required, set(ACTIONS['proof_names']))
         for size in (24, 32):
             for tree in (SOURCE, *(BUILD/name for name in VARIANTS)):
                 directory = tree/'actions'/str(size)
-                self.assertFalse((directory/'document-print.svg').exists())
                 for name in required:
-                    self.assertTrue((directory/f'{name}.svg').is_file(), name)
+                    master = directory/f'{name}.svg'
+                    self.assertTrue(master.is_file() and not master.is_symlink(), master)
+                for name in symbolic:
+                    alias = directory/f'{name}-symbolic.svg'
+                    self.assertEqual(alias.readlink(), Path(f'{name}.svg'))
+                    self.assertEqual(ACTIONS['lookup_aliases'][str(alias.relative_to(tree))], f'{name}.svg')
 
     def test_highlight_requires_both_roles(self):
         with tempfile.TemporaryDirectory() as tmp:

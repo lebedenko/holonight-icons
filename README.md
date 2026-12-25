@@ -172,7 +172,9 @@ and recovery.json remain in the printed `.holonight-recolor-backup-*` directory
 under the user icon directory; the recorded output paths can be copied back to
 the recorded theme to restore it. Replacement/cache failures restore prior SVGs.
 
-Actions include navigation chevrons and six document toolbar icons at 24 and 32 px.
+Actions provide 33 designs and 36 aliases at 24 and 32 px. Clipboard, history,
+editing, search, document and application controls have symbolic names
+for GTK, including `document-open-symbolic`, `zoom-in-symbolic` and `zoom-out-symbolic`.
 The highlight pencil uses Text with an Accent underline. For sizes and aliases,
 see the [Actions artwork and lookup contract](docs/actions-design.md).
 All 24 px families use an effective 1.7 px primary outline, preserving fine
