@@ -15,7 +15,13 @@
     "chevron-right",
     "window-close",
     "password-show-on",
-    "password-show-off"
+    "password-show-off",
+    "zoom-in",
+    "zoom-out",
+    "document-open",
+    "view-pages-facing",
+    "edit-select-text",
+    "draw-highlight"
   ],
   "lookup_aliases": {
     "actions/24/go-up.svg": "chevron-up.svg",

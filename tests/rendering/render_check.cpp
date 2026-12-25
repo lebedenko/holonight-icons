@@ -452,6 +452,11 @@ void actionsChecks(const QString& root) {
       }
     }
     for (int master : {24, 32}) {
+      const auto highlight = read(root + '/' + theme + "/actions/" + QString::number(master) + "/draw-highlight.svg");
+      const auto palette = colors(QColor("#112233"));
+      const auto marker = IconRenderer::renderSvg(highlight, {240, 240}, palette);
+      require(marker.pixelColor(120, 75) == palette.text, "Highlight pencil must use Text");
+      require(marker.pixelColor(120, 210) == palette.accent, "Highlight underline must use Accent");
       for (const auto value : spec["proof_names"].toArray()) {
         const auto image =
             plain(read(root + '/' + theme + "/actions/" + QString::number(master) + '/' + value.toString() + ".svg"),
@@ -459,7 +464,7 @@ void actionsChecks(const QString& root) {
         for (int i = 0; i < image.width(); ++i) {
           require(image.pixelColor(i, 0).alpha() == 0 && image.pixelColor(i, image.height() - 1).alpha() == 0 &&
                       image.pixelColor(0, i).alpha() == 0 && image.pixelColor(image.width() - 1, i).alpha() == 0,
-                  "Clipped chevron: " + value.toString());
+                  "Clipped action: " + value.toString());
         }
       }
     }

@@ -552,6 +552,27 @@ class ActionsTests(unittest.TestCase):
             (tree/'actions/48').symlink_to('32')
             self.assertTrue(alias_errors(tree))
 
+    def test_document_toolbar_actions(self):
+        required = {'zoom-in', 'zoom-out', 'document-open', 'view-pages-facing',
+                    'edit-select-text', 'draw-highlight'}
+        self.assertLessEqual(required, set(ACTIONS['proof_names']))
+        for size in (24, 32):
+            for tree in (SOURCE, *(BUILD/name for name in VARIANTS)):
+                directory = tree/'actions'/str(size)
+                self.assertFalse((directory/'document-print.svg').exists())
+                for name in required:
+                    self.assertTrue((directory/f'{name}.svg').is_file(), name)
+
+    def test_highlight_requires_both_roles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = Path(tmp)
+            shutil.copytree(SOURCE/'actions', tree/'actions', symlinks=True)
+            path = tree/'actions/24/draw-highlight.svg'
+            original = path.read_text()
+            for old, new in [('Accent', 'Text'), ('Text', 'Accent'), ('Accent', 'Highlight')]:
+                path.write_text(original.replace(f'class="ColorScheme-{old}"', f'class="ColorScheme-{new}"'))
+                self.assertTrue(validate_actions(tree), old)
+
     def test_invalid_navigation_master_and_semantics(self):
         for mutation in ('target','canvas','rectangle','origin','large-canvas','paint','role','stylesheet','master','directory'):
             with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp:

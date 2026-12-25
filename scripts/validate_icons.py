@@ -206,7 +206,7 @@ def validate_devices(tree, scaled=()):
 
 
 def validate_actions(tree, scaled=()):
-    """Actions have two monochrome masters and only three small-size aliases."""
+    """Actions have two semantic masters and only three small-size aliases."""
     errors = []
     actions = tree / 'actions'
     declared = {*map(str, ACTIONS['authored_sizes']), *ACTIONS['directory_aliases']}
@@ -222,16 +222,18 @@ def validate_actions(tree, scaled=()):
             if not path.is_file() or path.is_symlink():
                 errors.append(f'{path}: missing real Actions master')
                 continue
-            svg_errors = validate_svg(path, native=size)
+            roles = set()
+            svg_errors = validate_svg(path, native=size, used_roles=roles)
             errors.extend(f'{path}: {e}' for e in svg_errors)
             root = ET.fromstring(path.read_text()) if not svg_errors else None
             if root is not None and [float(x) for x in re.split(r'[ ,]+', root.get('viewBox', ''))] != [0, 0, size, size]:
                 errors.append(f'{path}: Actions masters require a square native canvas at origin')
-            if root is not None and any(
+            required = {'Text', 'Accent'} if name == 'draw-highlight' else {'Text'}
+            if root is not None and (roles != required or any(
                     local(e.tag) in {'linearGradient', 'radialGradient', 'stop'} or
-                    (e.get('class') is not None and e.get('class') != 'ColorScheme-Text')
-                    for e in root.iter()):
-                errors.append(f'{path}: Actions masters must be monochrome Text artwork')
+                    (e.get('class') and e.get('class').removeprefix('ColorScheme-') not in required)
+                    for e in root.iter())):
+                errors.append(f'{path}: Actions require flat semantic paint with roles {sorted(required)}')
     for alias, target in ACTIONS['directory_aliases'].items():
         path = actions / alias
         if not path.is_symlink() or str(path.readlink()) != target:
@@ -243,7 +245,7 @@ def validate_actions(tree, scaled=()):
     expected = {f'{size}/{name}.svg' for size in ACTIONS['authored_sizes'] for name in ACTIONS['proof_names']}
     expected |= {p.removeprefix('actions/') for p in ACTIONS['lookup_aliases']}
     if {str(p.relative_to(actions)) for p in actions.rglob('*.svg')} != expected:
-        errors.append('Actions artwork inventory differs from chevrons and navigation aliases')
+        errors.append('Actions artwork inventory differs from declared masters and aliases')
     return errors
 
 

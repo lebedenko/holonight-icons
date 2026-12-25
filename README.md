@@ -172,7 +172,8 @@ and recovery.json remain in the printed `.holonight-recolor-backup-*` directory
 under the user icon directory; the recorded output paths can be copied back to
 the recorded theme to restore it. Replacement/cache failures restore prior SVGs.
 
-Chevron Actions have monochrome 24/32 px masters and navigation aliases;
+Actions include navigation chevrons and six document toolbar icons at 24 and 32 px.
+The highlight pencil uses Text with an Accent underline. For sizes and aliases,
 see the [Actions artwork and lookup contract](docs/actions-design.md).
 All 24 px families use an effective 1.7 px primary outline, preserving fine
 lettering, filled edges and silhouettes.

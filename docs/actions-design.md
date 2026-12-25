@@ -46,3 +46,28 @@ symbolic rendering. The 32-unit masters scale the geometry and weight by 4/3.
 All four symbolic names are relative same-directory aliases at both master sizes.
 They use the same size lookup and semantic foreground as other Actions icons in
 HoloNight and HoloNight-Dark. [KDE password field](https://github.com/KDE/kirigami/blob/master/src/controls/PasswordField.qml), [GTK password entry](https://github.com/GNOME/gtk/blob/main/gtk/gtkpasswordentry.c).
+
+## Document toolbar
+
+Both variants supply six ordinary action names. The 24 px masters use rounded
+1.7-unit strokes. The 32 px masters scale the same geometry and stroke by 4/3.
+The existing 16, 20 and 22 px links reuse the 24 px artwork. These actions add
+no symbolic aliases.
+
+| Name | Artwork | Semantic roles |
+| --- | --- | --- |
+| `zoom-in` | Magnifier with a plus | Text |
+| `zoom-out` | Magnifier with a minus | Text |
+| `document-open` | Open folder with a raised flap | Text |
+| `view-pages-facing` | Two pages separated by a gutter | Text |
+| `edit-select-text` | I-beam cursor | Text |
+| `draw-highlight` | Pencil above an underline | Text for the pencil, Accent for the line |
+
+The pencil adapts the edit-location glyph from HoloNight Files’ installed
+`HnBreadcrumbBar` resource `assets/edit.svg`. Its geometry is scaled to 90%
+and offset by (1.2, 0.35) on the 24-unit canvas to leave space for the line.
+The underline follows the independent Accent role. Selection and disabled
+treatments belong to the consumer.
+
+See the [document toolbar coverage report](document-action-coverage-bug.md)
+for the difference between theme lookup and observed Okular requests.

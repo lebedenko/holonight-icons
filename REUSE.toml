@@ -74,7 +74,7 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Andrii L <lebeden@gmail.com>"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# First-party chevrons and regular/symbolic navigation aliases.
+# First-party Actions, including the Files breadcrumb pencil adaptation and navigation aliases.
 [[annotations]]
 path = ["icons/actions/**/*.svg"]
 precedence = "override"

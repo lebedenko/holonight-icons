@@ -1,15 +1,24 @@
-# Missing document toolbar actions in HoloNight Dark
+# Document toolbar action coverage
 
-Open · 2026-12-25 · Source reviewed at `3dcb91f`
+Resolved in the icon theme · 2026-12-25
 
-## Impact
+## Current coverage
 
-A toolbar can mix HoloNight navigation glyphs with inherited Papirus-Dark
-actions, producing inconsistent stroke weight and shapes. The affected
-names resolve successfully through inheritance. The gap is native action
-artwork coverage. Preserve fallback for unrelated names.
+Both HoloNight variants provide the six ordinary names below as native
+[Actions masters](actions-design.md#document-toolbar). Direct Qt lookup and
+lookup through a child theme select the expected artwork at 16, 20, 22, 24
+and 32 logical pixels at 1× and 2×. The platform theme trace confirmed exact
+matches for all six names and `go-up` in each variant. `document-print`
+continued to resolve through Papirus or Papirus-Dark.
 
-## Evidence
+An offscreen Okular session opened a two-page PDF with the generated
+HoloNight-Dark theme selected in an isolated KDE configuration. The file
+trace showed native `actions/22/zoom-in.svg` and `actions/22/zoom-out.svg`.
+It also showed inherited `view-split-left-right`, `arrow-up` and `arrow-down`.
+The other four new files did not appear in that session. Their theme lookup
+is verified, but their use by Okular remains unconfirmed.
+
+## Original report at `3dcb91f`
 
 A Qt 6.12.1 lookup probe requested 22 logical pixels at scale 1 with
 HoloNight-Dark active. The six names below resolved through Papirus-Dark
@@ -52,18 +61,3 @@ cat "$trace_dir/actions.jsonl"
 
 Inspect the requested name, matched name, outcome and theme for width 22.
 A non-null pixmap alone cannot distinguish native coverage from inheritance.
-
-## Expected behavior and verification
-
-- Supply original action glyphs following the [Actions design](actions-design.md)
-  and [icon design rules](icon-design-rules.md). Reuse an alias only when the
-  existing glyph expresses the same action. Start with zoom and document open.
-- Follow the [actions metadata](../metadata/actions.json) conventions for
-  24 and 32 masters, smaller size links and semantic foreground coloring.
-  Keep generated theme directories untouched during authoring.
-- Verify native matches in both theme variants at 16, 20, 22, 24 and 32 pixels
-  at scale 1 and 2. Keep `go-up` as a positive control and confirm unrelated
-  inherited lookups still work.
-- Review selected and disabled states on light and dark backgrounds. Check
-  actual toolbar requests in a live session before attributing any remaining
-  differences to these six actions. Run the repository's local icon checks.
